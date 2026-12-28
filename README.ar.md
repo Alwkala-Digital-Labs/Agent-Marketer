@@ -10,7 +10,8 @@
 [![Version](https://img.shields.io/badge/Version-v0.18.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
-[![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
+[![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Meta%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
+[![Video Studio](https://img.shields.io/badge/Studio-Remotion%20%7C%20FFmpeg%20%7C%20Veo-0F766E?style=for-the-badge)](docs/content-and-cro/video-studio.ar.md)
 [![RTL Ready](https://img.shields.io/badge/RTL-العربية%20%26%20English-4F46E5?style=for-the-badge)](README.md)
 
 [ English ](README.md) • [ العربية ](README.ar.md) • [ بوابة التوثيق الكاملة ](https://alwkala.github.io/Agent-Marketer/ar/) • [ مجتمع النقاشات ](https://github.com/alwkala/Agent-Marketer/discussions) • [ الدعم ](SUPPORT.md)
@@ -59,7 +60,19 @@
 - **قالب التقارير التنفيذية [`tools/google_ads/qahera_report_template.html`](tools/google_ads/qahera_report_template.html)**: صفحات `A4` قياسية (`210mm × 297mm`)، غلاف داكن بفهرس `2×2`، خطوط `Alexandria / Cairo / Inter`، عزل ثنائي الاتجاه بـ `<bdi>`، أيقونات `SVG` خالية من الإيموجي، وشريط طباعة عائم.
 - **محرك المستندات المتعدد (`tools/doc-craft/`)**: توليد متزامن لتقارير `PDF` و`HTML` و`DOCX` وعروض `PPTX` (16:9).
 
-### 5. Runtime التسويق وواجهات المضيفين (`v0.16.0`)
+### 5. محرك الذكاء الاصطناعي ولوحة التحكم الموحّدة `FastAPI + HTMX` (`v0.17.0`+)
+- **محرك `AIEngine` الموحّد ([`src/agent_marketer/ai/`](src/agent_marketer/ai/__init__.py)، [`docs/architecture/ai-engine.ar.md`](docs/architecture/ai-engine.ar.md))**: محولات `Gemini` و`OpenAI` و`LlamaCpp` مع توجيه `ProviderRouter` بالتبديل التلقائي (`AI_PROVIDER_ORDER`) وقاطع دائرة وسجل `ai_request_log` وحلقة `AgentLoop` مع أمر `agent-marketer ai health`.
+- **محفظة `TokenVault` المشفرة وجسر OAuth ([`meta_token_vault.py`](src/agent_marketer/integrations/meta_token_vault.py)، [`tools/oauth_bridge/callback.php`](tools/oauth_bridge/callback.php))**: تخزين مشفّر بـ `Fernet` لبيانات اعتماد `meta` و`google_ads` مع توقيع `appsecret_proof` ومسارات `/auth/{meta,google}/*` وجسر PHP بدون تخزين.
+- **لوحة التحكم الموحّدة `FastAPI + HTMX` ([`web/htmx/`](web/htmx_routes.py)، [`docs/architecture/htmx-dashboard.ar.md`](docs/architecture/htmx-dashboard.ar.md))**: واجهة عربية RTL / وضع داكن على `/ui` تضم 13 وحدة HTMX (`overview`, `accounts`, `campaigns`, `google_ads`, `google_builder`, `publishing`, `video_studio`, `settings`) مع الفرز والبحث وتخصيص الأعمدة وضابط `run=1` وحماية `AGENT_MARKETER_UI_TOKEN` و6+1 تبويبات إعدادات (`general`, `ai`, `integrations`, `video`, `google`, `meta`, `doctor`).
+- **استوديو `Google Ads CSV` ثنائي النمط ([`google_ads_builder.py`](src/agent_marketer/modules/google_ads_builder.py))**: نمط سهل بالذكاء الاصطناعي ونمط متقدم متعدد الحملات يولّد ملفات `Google Ads Editor CSV` بحالة `Paused` افتراضياً مع إصلاح السياسات وعدّادات الأحرف.
+- **النشر والأتمتة المحسّنة لـ Meta ([`meta_publisher.py`](src/agent_marketer/modules/meta_publisher.py)، [`config/meta_inbox_automation_pack.yaml`](config/meta_inbox_automation_pack.yaml))**: إنشاء حملات `PAUSED`، والنشر العضوي (FB/IG)، وجدولة الدفعات، وقواعد `adrules_library`، ومراقب صحة الحسابات `Watchdog`.
+
+### 6. استوديو الفيديو `Alwkala Video Studio` و`Audio Studio` وجسر `Remotion` (`v0.18.0`)
+- **مهارات الفيديو والريلز ([`alwkala-video-studio`](.agents/skills/alwkala-video-studio/SKILL.md)، [`remotion-brand-video-studio`](.agents/skills/remotion-brand-video-studio/SKILL.md)، [`docs/content-and-cro/video-studio.ar.md`](docs/content-and-cro/video-studio.ar.md))**: مسار عمل متكامل من الـ Storyboard حتى التجميع النهائي مع خطوط عربية مدمجة (`Cairo`, `tmanya-display`) ومناطق أمان إعلانات Meta Reels (`270 / 672 / 65`) وقواعد [`config/video_playbooks.yaml`](config/video_playbooks.yaml).
+- **قالب `Remotion` المشترك ([`templates/remotion-brand-video-boilerplate/`](templates/remotion-brand-video-boilerplate/README.md)، [`toolchains/remotion/`](toolchains/remotion/README.md))**: مكتبة حركة `src/motion/` قابلة لإعادة الاستخدام مع `TransitionSeries` ومدقق ثابت لمناطق الأمان والخطوط العربية.
+- **خدمات `VideoStudioService` و`AudioStudio` ومزودو `AV` ([`video_studio.py`](src/agent_marketer/modules/video_studio.py)، [`audio_studio.py`](src/agent_marketer/modules/audio_studio.py)، [`av_providers.py`](src/agent_marketer/modules/av_providers.py))**: مزود `GeminiVeoProvider` بحارس منع التراجع الصامت و`CustomHttpVideoProvider` ومزودو الصوت (`edge_tts`/`gemini_tts`/`openai_tts`) ومزج صوتي من 3 طبقات عبر CLI (`video`, `audio`) وHTTP (`/v1/video/remotion/*`) وMCP (`video_remotion_*`).
+
+### 7. Runtime التسويق وواجهات المضيفين (`v0.18.0`)
 - **دليل Codex وقناة ChatGPT Ads:** راجع [دليل تكامل Codex](docs/integrations/codex.ar.md) لربط خادم MCP المحلي. يدعم Agent-Marketer تخطيط إعلانات ChatGPT وتحليل البيانات المصدّرة والتقارير عبر [دليل OpenAI Ads Manager](docs/integrations/openai-ads.ar.md)؛ ولا يوجد عقد API/MCP عام موثّق حتى الآن.
 - **Runtime واحد ووكلاء متعددون:** استخدم [استراتيجية تكامل الوكلاء](docs/integrations/agent-hosts.ar.md) لـCodex وClaude Code وعملاء MCP وCLI وHTTP. الإضافات الأصلية محولات اختيارية تضيف قيمة خاصة بالمضيف؛ لا يوجد منتج مستقل لإنشاء الإضافات.
 - **نمو المجتمع والمساهمة:** راجع [خطة التبني والمجتمع](docs/product/adoption-and-community.ar.md) و[دليل المساهمة](docs/development/contributing.ar.md) و[قائمة محولات الوكلاء](docs/development/host-adapters.ar.md).
@@ -73,19 +86,18 @@
 ```mermaid
 flowchart TB
     User["مشغل تسويق / مطور وكيل"] --> Host["مضيف الوكيل: Codex أو Claude Code أو MCP أو CI"]
-    Host --> Interfaces["MCP / CLI / Python SDK / HTTP"]
-    Host --> Skills["مهارات التسويق وإرشادات المستودع"]
+    Host --> Interfaces["MCP / CLI / Python SDK / HTTP Sidecar"]
+    Host --> UI["لوحة FastAPI + HTMX (/ui)"]
+    Host --> Skills["13 مهارة تسويق وفيديو (.agents/skills/)"]
     Interfaces --> Runtime["MarketingRuntime"]
+    UI --> Runtime
     Skills --> Runtime
-    Runtime --> Modules["SEO / التنقيب / التقارير / الأمان"]
-    Modules --> Workspace[("مساحة محلية: SQLite وملفات مخرجات")]
-    Modules --> External["مزودون خارجيون: إعداد مستقل"]
-    Modules --> Outputs["QAHERA / CSV استيراد CRM / واجهة محلية"]
-
-    AG --> OUT["المخرجات التنفيذية"]
-    OUT --> QAHERA["data/reports/**/*.html (معيار QAHERA-PRINT-001 A4)"]
-    OUT --> DOCCRAFT["tools/doc-craft (.pdf, .docx, .pptx)"]
-    OUT --> WEB["web/app.py (لوحة FastAPI محلية)"]
+    Runtime --> AI["AIEngine (Gemini / OpenAI / LlamaCpp)"]
+    Runtime --> Modules["SEO / التنقيب / منشئ الإعلانات / استوديو الفيديو والصوت"]
+    Runtime --> Vault[("محفظة TokenVault مشفرة (SQLite + Fernet)")]
+    Modules --> Remotion["قالب Remotion + FFmpeg"]
+    Modules --> External["مزودون خارجيون (Google / Meta / Pipeboard / Adspirer / Veo)"]
+    Modules --> Outputs["QAHERA A4 / Editor CSV / CRM CSV / MP4 Reels"]
 ```
 
 ---
@@ -107,15 +119,27 @@ Agent-Marketer/
 ├── requirements.txt                   # تبعيات بايثون الجذرية (WebUI, crawl4ai, doc-craft, scout)
 ├── .env.example                       # نموذج متغيرات البيئة (بدون بيانات سرية)
 ├── config/
-│   └── vertical_preset.yaml           # إعدادات القطاعات والأسواق القابلة للتخصيص
+│   ├── vertical_preset.yaml           # إعدادات القطاعات والأسواق القابلة للتخصيص
+│   ├── meta_inbox_automation_pack.yaml # قوالب أتمتة رسائل Meta متعددة القطاعات
+│   └── video_playbooks.yaml           # قواعد الريلز ومناطق الأمان والخطوط
+├── src/agent_marketer/                # مكتبة وقت التشغيل وCLI وSidecar
+│   ├── ai/                            # محرك AIEngine وProviderRouter وAgentLoop
+│   ├── core/                          # SettingsRegistry وSettingsService وSkills وSafety وDoctor
+│   ├── integrations/                  # TokenVault وMetaGraphClient وGoogleAdsClient وOAuth
+│   ├── modules/                       # video_studio وaudio_studio وav_providers وmeta_publisher وgoogle_ads_builder
+│   └── adapters/                      # http_sidecar.py (OpenAPI 3.1) وmcp_server.py
+├── templates/
+│   └── remotion-brand-video-boilerplate/ # قالب Remotion ومكتبة الحركة ومدقق القوالب
+├── toolchains/
+│   └── remotion/                      # بيئة Remotion المشتركة وملف القفل
 ├── .github/                           # فحص الأسرار والروابط CI، Dependabot، CODEOWNERS والقوالب
 ├── .agents/
 │   ├── plugins/marketer/              # محول الإضافة، خطاف الأمان ووكلاء auditor/guardian/operator
-│   └── skills/                        # مهارات المجال (جوجل، ميتا، tidyfactor-seo، tidyfactor-marketing)
-├── tests/
-│   └── test_core.py                   # حزمة اختبارات pytest الآلية
+│   └── skills/                        # 13 مهارة (الإعلانات، النشر، SEO، البحث، التنقيب، الفيديو)
+├── tests/                             # 15 ملف اختبار pytest آلي
 ├── tools/
 │   ├── google_ads/                    # tools_config.yaml وgaql_library.yaml وقالب A4 HTML
+│   ├── oauth_bridge/                  # جسر OAuth وسيط بلغة PHP بدون تخزين
 │   ├── doc-craft/                     # محرك المستندات المتعدد (PDF, HTML, DOCX, PPTX)
 │   ├── scout/                         # اكتشاف القنوات وفحص البريد عبر SMTP
 │   ├── seo_landing_audit.py           # فحص حتمي لـ SEO وJSON-LD وOpenGraph وTTFB
@@ -125,7 +149,9 @@ Agent-Marketer/
 │   ├── merge_prospects_master.py      # دمج وإزالة تكرار ملفات العملاء بشكل عام
 │   └── export_crm.py                  # تصدير متزامن لأنظمة CRM
 ├── web/
-│   └── app.py                         # لوحة التحكم المحلية (FastAPI + Uvicorn)
+│   ├── app.py                         # نقطة دخول FastAPI + Uvicorn (/ و/ui)
+│   ├── htmx_routes.py                 # مجمّع مسارات HTMX
+│   └── htmx/                          # 13 وحدة واجهة (نظرة عامة، إعلانات، نشر، فيديو، إعدادات)
 └── data/
     └── examples/                      # أمثلة هيكلية وهمية (بيانات العملاء متجاهَلة في Git)
 ```
@@ -161,11 +187,26 @@ gcloud auth application-default login --scopes="https://www.googleapis.com/auth/
 > - ترقية المشروع إلى **Explorer Access** للوصول إلى حسابات الإنتاج تتطلب حساب فواتير مدفوعاً ونشطاً؛ وفي حال بقاء المشروع على **Test Access**، استخدم موصل **Adspirer Marketing Analytics** القرائي للتحليل الفوري لحسابات Google Ads وMeta Ads.
 > - المنفذ `8080` مخصص لـ `llama-cpp` في `.env.example`؛ عند تشغيل وضع HTTP OAuth Proxy استخدم `PORT=8090` و`GOOGLE_ADS_MCP_BASE_URL=http://localhost:8090`.
 
-### 3. تشغيل لوحة التنقيب المحلية
+### 3. تشغيل لوحة التحكم الموحّدة (`FastAPI + HTMX`) وأوامر CLI
 ```powershell
+pip install -e ".[web]"
 uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 ```
-ثم افتح المتصفح على العنوان: `http://127.0.0.1:8000`.
+ثم افتح المتصفح على: `http://127.0.0.1:8000/ui` (أو `http://127.0.0.1:8000/`).
+
+```powershell
+agent-marketer ai health
+agent-marketer meta status
+agent-marketer meta probe --account act_<id>
+agent-marketer meta insights --account act_<id> --range last_7d
+agent-marketer meta sweep --range last_7d
+agent-marketer meta rules list --account act_<id>
+agent-marketer meta watchdog --account act_<id>
+agent-marketer google status
+agent-marketer video env --with-remotion
+agent-marketer video remotion check
+agent-marketer audio synthesize --text "مرحباً" --out data/vo.mp3
+```
 
 ---
 
@@ -174,8 +215,13 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 | المجال | المهارة المرتبطة | طبقة التنفيذ | المخرجات |
 |---|---|---|---|
 | **إعلانات جوجل** | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `google-ads-mcp` + `pipeboard-ads` + Editor CSV | `data/reports/google_ads/*.html, *.md, *.csv` |
-| **إعلانات ميتا** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | `data/reports/meta_ads/*.html, *.md` |
+| **إعلانات ميتا** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `TokenVault` + `meta-ads` + `pipeboard-ads` + `adspirer-analytics` | `data/reports/meta_ads/*.html, *.md` |
+| **النشر العضوي لميتا** | [meta-organic-publishing](.agents/skills/meta-organic-publishing/SKILL.md) | Graph API `v21.0` + `MetaPublisherService` | منشورات وستوريز وريلز FB/IG |
 | **إعلانات OpenAI / ChatGPT** | [openai-ads-performance](.agents/skills/openai-ads-performance/SKILL.md) | Ads Manager + بيانات المستخدم المصدّرة | `data/reports/openai_ads/*.html, *.md, *.csv` |
+| **مهندس صفحات الهبوط** | [landing-page-architect](.agents/skills/landing-page-architect/SKILL.md) | محركات الواجهات + فحص `tidyfactor-seo` | صفحات هبوط جاهزة للتحويل |
+| **إنتاج الفيديو بالذكاء الاصطناعي** | [alwkala-video-studio](.agents/skills/alwkala-video-studio/SKILL.md) | `VideoStudioService` + `AudioStudio` + `Veo` / `Flow` / `FFmpeg` | `Storyboard`, `shots.csv`, `plan.json`, `.mp4` |
+| **فيديوهات `Remotion` للعلامات** | [remotion-brand-video-studio](.agents/skills/remotion-brand-video-studio/SKILL.md) | `templates/remotion-brand-video-boilerplate/` + `toolchains/remotion/` | ريلز `9:16` بمناطق أمان وخطوط عربية |
+| **تشغيل الوكالات** | [agency-ops](.agents/skills/agency-ops/SKILL.md) | `MarketingRuntime` + `QAHERA-PRINT-001` | خطط تهيئة وتدقيق وعروض |
 | **النصوص والـ CRO** | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | طبقة القرارات CDL + فحص `P/H/E/S/R/V/D` | إعلانات، صفحات هبوط، سلاسل بريد |
 | **أبحاث السوق** | [market-research](.agents/skills/market-research/SKILL.md) | `crawl4ai` + `scrapegraphai` (`requirements.txt`) | `data/crawls/*.json`, `data/insights/*.json` |
 | **تنقيب B2B** | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `tools/prospect_pipeline.py` + `tools/scout/` | `data/prospects/*.xlsx, *.sqlite3` |

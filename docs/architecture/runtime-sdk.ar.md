@@ -1,6 +1,6 @@
 # معمارية وقت التشغيل القابل للتضمين (Runtime / SDK & Sidecar)
 
-يوفر **Agent-Marketer** (`v0.16.0+`) طبقة إطار وRuntime لتزويد مضيفات وكلاء البرمجة المتوافقة بمهارات وعمليات تسويقية. كما يمكن تضمينه في خدمات Python وتطبيقات الويب وبرامج سطح المكتب ومنسقات MCP. يظل تنسيق الوكيل العام ودورة حياته مسؤولية المضيف.
+يوفر **Agent-Marketer** (`v0.18.0`) طبقة إطار وRuntime لتزويد مضيفات وكلاء البرمجة بمهارات وعمليات تسويقية، وتشمل الآن محرك `AIEngine` (`MarketingRuntime.ai`)، ومحفظة `TokenVault` المشفرة، وخدمات `MetaPublisherService` و`GoogleAdsBuilder` و`VideoStudioService` / `AudioStudioService` عبر CLI وHTTP Sidecar (`/v1/video/remotion/*`) وMCP (`video_remotion_*`).
 
 ---
 

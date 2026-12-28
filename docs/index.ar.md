@@ -6,7 +6,7 @@
 
 **منصة ذكاء تسويقي وعمليات نمو مدعومة بالذكاء الاصطناعي تربط أبحاث السوق، والاستحواذ الإعلاني المدفوع، والتنقيب التجاري B2B، وصناعة القرار التنفيذي في مسار عمل واحد قابل للتدقيق.**
 
-<span class="status-badge status-implemented">IMPLEMENTED v0.15.0</span>
+<span class="status-badge status-implemented">IMPLEMENTED v0.18.0</span>
 <span class="status-badge status-external">EXTERNAL INTEGRATION</span>
 
 - **من بيانات التسويق إلى القرارات التجارية.**
@@ -34,6 +34,18 @@
     <span class="qhr-pillar-title">الذكاء التنفيذي</span>
     <span class="qhr-pillar-desc">تقارير QAHERA-PRINT-001 A4 ومحرك مستندات doc-craft.</span>
   </a>
+  <a class="qhr-pillar-card" href="architecture/ai-engine/">
+    <span class="qhr-pillar-title">محرك الذكاء الاصطناعي</span>
+    <span class="qhr-pillar-desc">توجيه موحّد بين Gemini وOpenAI وLlamaCpp بالتبديل التلقائي.</span>
+  </a>
+  <a class="qhr-pillar-card" href="architecture/htmx-dashboard/">
+    <span class="qhr-pillar-title">لوحة تحكم HTMX</span>
+    <span class="qhr-pillar-desc">واجهة عربية/داكنة موحّدة، TokenVault، استوديو الإعلانات، و7 تبويبات إعدادات.</span>
+  </a>
+  <a class="qhr-pillar-card" href="content-and-cro/video-studio/">
+    <span class="qhr-pillar-title">استوديو الفيديو وRemotion</span>
+    <span class="qhr-pillar-desc">مكتبة حركة ريلز عربية، مزودو Veo/Flow، ومزج صوتي ثلاثي الطبقات.</span>
+  </a>
 </div>
 
 تم تطوير المنظومة وإدارتها بواسطة **[شركة الوكالة للحلول الرقمية — Alwkala](https://alwkala.com)** بالتعاون مع شركاء المنظومة التعليمية والتقنية **[digital360.work](https://digital360.work)** و**[ePlusWeb.com](https://eplusweb.com)**.
@@ -54,13 +66,12 @@
 
 ```mermaid
 flowchart LR
-    U["المشغّل / المستشار / الوكالة"] --> AG["بيئة Agent-Marketer (agent.md + plugins/marketer)"]
-    AG --> MI["استخبارات التسويق (tidyfactor-marketing + tidyfactor-seo)"]
-    AG --> PA["الإعلانات المدفوعة (Google Ads + Meta Ads MCP)"]
-    AG --> BP["التنقيب التجاري (discover_prospects.py + Scout + SQLite)"]
+    U["المشغّل / الوكالة"] --> AG["MarketingRuntime (v0.18.0) + لوحة HTMX"]
+    AG --> AI["AIEngine (Gemini / OpenAI / LlamaCpp)"]
+    AG --> PA["الإعلانات المدفوعة (Google / Meta / TokenVault / CSV Studio)"]
+    AG --> VS["استوديو الفيديو والصوت (Remotion / Veo / FFmpeg)"]
+    AG --> BP["التنقيب B2B (Scout + SQLite) وSEO"]
     AG --> EX["التقارير التنفيذية (QAHERA-PRINT-001 + doc-craft)"]
-    PA --> G["Google Ads / Pipeboard / Adspirer"]
-    BP --> CRM["HubSpot / Zoho / Salesforce / Google Contacts"]
 ```
 
 ## ابدأ حسب دورك

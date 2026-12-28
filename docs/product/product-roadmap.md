@@ -12,19 +12,18 @@ This roadmap aligns engineering and product marketing around the goal of an **op
 - Codex and Claude Code MCP setup guidance; OpenAI Ads planning/export analysis boundaries.
 - Bilingual documentation and repository-level governance.
 
-## Stage 1 — Runtime contracts (`v0.17`)
+## Shipped (`v0.17.0` — AI Engine, `TokenVault`, Ads Studios & HTMX Dashboard)
 
-**Goal:** Make capabilities discoverable, typed, and consistent across host adapters.
+- Provider-agnostic `AIEngine` (`Gemini`, `OpenAI`, `LlamaCpp`) with failover router, circuit breaker, `ai_request_log`, and `AgentLoop`.
+- Fernet-encrypted multi-platform `TokenVault` (`meta`, `google_ads`), OAuth routes, zero-storage PHP relay, and `GoogleAdsBuilder` dual-mode CSV Studio.
+- Meta `PAUSED`-default campaign creation, organic publishing (`meta-organic-publishing`), `adrules_library` scheduling, `Watchdog`, and unified `FastAPI + HTMX` dashboard.
 
-- Define a versioned capability manifest: input/output schemas, effect tier, permissions, provider requirements, and supported hosts.
-- Reconcile `SkillsRegistry` metadata with actual Runtime capabilities; remove stale or inferred mappings.
-- Standardize errors, provenance, timestamps, pagination, and partial-result behavior across CLI/MCP/HTTP.
-- Add contract tests proving adapters call the same underlying operations.
-- Maintain a dated host/provider compatibility matrix.
+## Shipped (`v0.18.0` — Alwkala Video Studio & Remotion Brand Video Bridge)
 
-**Exit criteria:** A host can discover a capability and know its inputs, effects, permissions, limitations, and version before calling it; unsupported live access is never implied.
+- `alwkala-video-studio` and `remotion-brand-video-studio` skills, Arabic Reels motion library, `config/video_playbooks.yaml`, `templates/remotion-brand-video-boilerplate/`, and shared `toolchains/remotion/`.
+- `VideoStudioService`, `AudioStudioService`, and `av_providers.py` (`GeminiVeoProvider`, `CustomHttpVideoProvider`, `VoiceProviderRouter`) wired across CLI, HTTP Sidecar (`/v1/video/remotion/*`), MCP (`video_remotion_*`), and HTMX UI (`/ui/partials/video-studio`, Settings `video` tab).
 
-## Stage 2 — Governed runs and auditability (`v0.18`)
+## In progress (`v0.18.x` — Governed runs and auditability)
 
 **Goal:** Give each operation an explainable lifecycle and durable local record.
 

@@ -7,6 +7,12 @@
 | القدرة | الموجود اليوم | مستوى النضج والحدود |
 | --- | --- | --- |
 | **Runtime وواجهات المضيف** | `MarketingRuntime` وPython SDK وCLI وMCP `stdio` وHTTP/OpenAPI Sidecar | `IMPLEMENTED`؛ لا يدير Runtime دورة حياة وكيل المضيف |
+| **محرك الذكاء الاصطناعي (`AIEngine`)** | `src/agent_marketer/ai/` (`Gemini`, `OpenAI`, `LlamaCpp`)، توجيه تلقائي، `ai_request_log`، و`AgentLoop` | `IMPLEMENTED`؛ المفاتيح السحابية اختيارية مع خادم `llama.cpp` المحلي |
+| **لوحة التحكم الموحّدة `FastAPI + HTMX`** | 13 وحدة في `web/htmx/`، و6+1 تبويبات إعدادات، وضابط `run=1`، وحماية CSRF | `IMPLEMENTED` |
+| **محفظة `TokenVault` المشفرة وجسر OAuth** | SQLite مشفرة بـ `Fernet` (`meta`, `google_ads`)، ومسارات OAuth، وجسر PHP بدون تخزين | `IMPLEMENTED` |
+| **استوديو Google Ads وGAQL** | `GoogleAdsClient`، و`GoogleAdsBuilder` ثنائي النمط، وتصدير `Editor CSV` بحالة `Paused` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` |
+| **نشر Meta والقواعد وWatchdog** | `MetaPublisherService`، وقواعد `adrules_library`، و`Watchdog`، و`meta-organic-publishing` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` |
+| **استوديو الفيديو والصوت وجسر `Remotion`** | `alwkala-video-studio`، و`remotion-brand-video-studio`، و`VideoStudioService`، و`AudioStudio`، و`av_providers.py` | `IMPLEMENTED`؛ التوليد المدفوع (`Veo`/`custom_http`) يتطلب مفاتيح وموافقة |
 | **اكتشاف المهارات وتوجيهها** | يعرض `SkillsRegistry` مهارات `.agents/skills/` ويفحصها ويحمل مراجعها ويطابق النية | `IMPLEMENTED`؛ المطابقة معجمية/تعتمد البيانات الوصفية وليست مخططاً ذاتياً |
 | **SEO التقني** | `tools/seo_landing_audit.py` وخدمة SEO ومهارة `tidyfactor-seo` | `IMPLEMENTED`؛ فحوص قراءة فقط للروابط العامة والملفات ضمن حدود مساحة العمل |
 | **تنقيب B2B** | أدوات الاكتشاف وScout وخط SQLite واستعلام/تصدير Runtime | `IMPLEMENTED` على مستوى أدوات المستودع؛ الزحف الخارجي يتطلب أدوات اختيارية ومصادر عامة |

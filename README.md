@@ -10,7 +10,8 @@
 [![Version](https://img.shields.io/badge/Version-v0.18.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
-[![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
+[![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Meta%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
+[![Video Studio](https://img.shields.io/badge/Studio-Remotion%20%7C%20FFmpeg%20%7C%20Veo-0F766E?style=for-the-badge)](docs/content-and-cro/video-studio.md)
 [![RTL & LTR](https://img.shields.io/badge/BiDi-English%20%26%20Arabic%20RTL-4F46E5?style=for-the-badge)](README.ar.md)
 
 [ English ](README.md) • [ العربية ](README.ar.md) • [ Documentation Portal ](https://alwkala.github.io/Agent-Marketer/) • [ Discussions ](https://github.com/alwkala/Agent-Marketer/discussions) • [ Support ](SUPPORT.md)
@@ -57,7 +58,19 @@
 - **`QAHERA-PRINT-001` A4 HTML Standard (`tools/google_ads/qahera_report_template.html`)**: Fixed `210mm × 297mm` `.qhr-print-sheet` layout, dark executive cover with `2×2` TOC, `Alexandria` / `Cairo` / `Inter` typography, `<bdi dir="ltr">` isolation, zero emojis, pure inline SVGs, and floating `A4 PDF` print toolbar hidden on `@media print`.
 - **Multi-Format `doc-craft` Engine (`tools/doc-craft/`)**: Programmatic synthesis from Python or Markdown into **A4 PDF**, **Interactive HTML**, **Word (`.docx`)**, and **16:9 Widescreen PowerPoint (`.pptx`)**.
 
-### 5. Marketing Agent Runtime & Host Interfaces (`v0.16.0`)
+### 5. Core AI Engine & Unified `FastAPI + HTMX` Workspace (`v0.17.0`+)
+- **Provider-Agnostic `AIEngine` ([`src/agent_marketer/ai/`](src/agent_marketer/ai/__init__.py), [`docs/architecture/ai-engine.md`](docs/architecture/ai-engine.md))**: Unified `Gemini`, `OpenAI`, and local `LlamaCpp` adapters with `ProviderRouter` priority failover (`AI_PROVIDER_ORDER`), circuit breaker, SQLite `ai_request_log` telemetry, bounded `AgentLoop` with Pydantic self-repair, and `agent-marketer ai health`.
+- **Encrypted Multi-Platform `TokenVault` & OAuth Bridge ([`meta_token_vault.py`](src/agent_marketer/integrations/meta_token_vault.py), [`tools/oauth_bridge/callback.php`](tools/oauth_bridge/callback.php))**: Fernet-encrypted SQLite vault storing `meta` and `google_ads` credentials, `appsecret_proof` signing, rate-limit header awareness, `/auth/{meta,google}/*` OAuth routes, and a zero-storage PHP relay.
+- **Unified `FastAPI + HTMX` Dashboard & Settings Hub ([`web/htmx/`](web/htmx_routes.py), [`docs/architecture/htmx-dashboard.md`](docs/architecture/htmx-dashboard.md))**: RTL/Dark-Mode/AR-EN workspace at `/ui` with 13 HTMX modules (`overview`, `accounts`, `campaigns`, `google_ads`, `google_builder`, `publishing`, `video_studio`, `settings`), interactive sorting/search/column presets (`all`/`perf`/`cost`), `run=1` zero-auto-fetch controls, `AGENT_MARKETER_UI_TOKEN` guard, and 6+1 focused settings tabs (`general`, `ai`, `integrations`, `video`, `google`, `meta`, `doctor`).
+- **Dual-Mode Google Ads CSV Studio ([`google_ads_builder.py`](src/agent_marketer/modules/google_ads_builder.py))**: `Easy Mode` AI generation (with optional SEO landing-page context) and `Advanced Mode` multi-campaign editor compiling `Paused`-default Google Ads Editor CSVs (`Search`, `PMax`, `Display`, `Demand Gen`, `Shopping`, `Video`) with `Policy Self-Repair` and live char counters.
+- **Meta Publishing, Automated Rules & Watchdog ([`meta_publisher.py`](src/agent_marketer/modules/meta_publisher.py), [`config/meta_inbox_automation_pack.yaml`](config/meta_inbox_automation_pack.yaml))**: `PAUSED`-default campaign creation, FB/IG organic posts/stories/videos, batch scheduling, `adrules_library` dayparting rules, and `Watchdog` account health checks.
+
+### 6. Alwkala Video Studio, Audio Studio & Remotion Bridge (`v0.18.0`)
+- **Video & Audio Skills ([`alwkala-video-studio`](.agents/skills/alwkala-video-studio/SKILL.md), [`remotion-brand-video-studio`](.agents/skills/remotion-brand-video-studio/SKILL.md), [`docs/content-and-cro/video-studio.md`](docs/content-and-cro/video-studio.md))**: End-to-end storyboard-to-render workflow with bundled Arabic fonts (`Cairo`, `tmanya-display`), Meta Paid Reels safe zones (`270 / 672 / 65`), and multi-tenant playbooks ([`config/video_playbooks.yaml`](config/video_playbooks.yaml)).
+- **Shared Remotion Runtime & Boilerplate ([`templates/remotion-brand-video-boilerplate/`](templates/remotion-brand-video-boilerplate/README.md), [`toolchains/remotion/`](toolchains/remotion/README.md))**: Reusable `src/motion/` library (`WordReveal`, `FittedTitle`, `TikTokCaptions`, `SafeZoneGuide`, `Appear`), `TransitionSeries`, and static motion/Arabic/safe-zone validation.
+- **`VideoStudioService`, `AudioStudio` & `AV Providers` ([`video_studio.py`](src/agent_marketer/modules/video_studio.py), [`audio_studio.py`](src/agent_marketer/modules/audio_studio.py), [`av_providers.py`](src/agent_marketer/modules/av_providers.py))**: `GeminiVeoProvider` (with no-silent-fallback guard), `CustomHttpVideoProvider`, `edge_tts`/`gemini_tts`/`openai_tts` voice routing, 3-layer audio mastering, and full CLI (`video`, `audio`), HTTP (`/v1/video/remotion/*`), and MCP (`video_remotion_*`) surfaces.
+
+### 7. Marketing Agent Runtime & Host Interfaces (`v0.18.0`)
 - **Python SDK & `agent-marketer` CLI ([`pyproject.toml`](pyproject.toml))**: Install with modular extras (`[web]`, `[crawl]`, `[browser]`, `[reports]`, `[mcp]`) and embed `MarketingRuntime` with isolated `WorkspaceContext` and `DatabaseManager` (`SQLite WAL`).
 - **Host-Agnostic Sidecar & Skills Bridge ([`docs/architecture/runtime-sdk.md`](docs/architecture/runtime-sdk.md))**: Run `agent-marketer serve --mode http` (OpenAPI 3.1 + async `/v1/jobs`) or `agent-marketer serve --mode mcp` with programmatic discovery over `.agents/skills/` via `SkillsRegistry`.
 - **Codex and ChatGPT Ads:** Configure the local MCP server using the [Codex integration guide](docs/integrations/codex.md). ChatGPT Ads planning and exported-data reporting are supported through [OpenAI Ads Manager workflows](docs/integrations/openai-ads.md); no public account API/MCP is currently verified.
@@ -71,14 +84,18 @@
 ```mermaid
 flowchart TB
     User["Marketing operator / agent developer"] --> Host["Agent host: Codex, Claude Code, MCP client, CI"]
-    Host --> Interfaces["MCP / CLI / Python SDK / HTTP"]
-    Host --> Skills["Marketing skills and repository guidance"]
+    Host --> Interfaces["MCP / CLI / Python SDK / HTTP Sidecar"]
+    Host --> UI["FastAPI + HTMX Dashboard (/ui)"]
+    Host --> Skills["13 Marketing & Video Skills (.agents/skills/)"]
     Interfaces --> Runtime["MarketingRuntime"]
+    UI --> Runtime
     Skills --> Runtime
-    Runtime --> Modules["SEO / Prospecting / Reports / Safety"]
-    Modules --> Workspace[("Local workspace: SQLite and artifacts")]
-    Modules --> External["External providers: separately configured"]
-    Modules --> Outputs["QAHERA / CRM import CSV / local UI"]
+    Runtime --> AI["AIEngine (Gemini / OpenAI / LlamaCpp)"]
+    Runtime --> Modules["SEO / Prospecting / Ads Builders / Video & Audio Studio"]
+    Runtime --> Vault[("Encrypted TokenVault (SQLite + Fernet)")]
+    Modules --> Remotion["Remotion Boilerplate + FFmpeg"]
+    Modules --> External["External Providers (Google / Meta / Pipeboard / Adspirer / Veo)"]
+    Modules --> Outputs["QAHERA A4 / Editor CSV / CRM CSV / MP4 Reels"]
 ```
 
 ---
@@ -100,15 +117,27 @@ Agent-Marketer/
 ├── requirements.txt                   # Root Python dependencies (WebUI, crawl4ai, doc-craft, scout)
 ├── .env.example                       # Environment variables template (no secrets)
 ├── config/
-│   └── vertical_preset.yaml           # Configurable markets & B2B vertical presets
+│   ├── vertical_preset.yaml           # Configurable markets & B2B vertical presets
+│   ├── meta_inbox_automation_pack.yaml # Multi-vertical Meta Inbox automation templates
+│   └── video_playbooks.yaml           # Reels safe zones, typography & video playbooks
+├── src/agent_marketer/                # Embeddable runtime SDK, CLI & sidecar
+│   ├── ai/                            # AIEngine, ProviderRouter, AgentLoop & types
+│   ├── core/                          # SettingsRegistry, SettingsService, Skills, Safety, Doctor
+│   ├── integrations/                  # TokenVault, MetaGraphClient, GoogleAdsClient, OAuth routes
+│   ├── modules/                       # video_studio, audio_studio, av_providers, meta_publisher, google_ads_builder
+│   └── adapters/                      # http_sidecar.py (OpenAPI 3.1) & mcp_server.py
+├── templates/
+│   └── remotion-brand-video-boilerplate/ # Reusable Remotion Reels motion library & validator
+├── toolchains/
+│   └── remotion/                      # Shared Remotion Node.js runtime & package lock
 ├── .github/                           # CI secret/link/IP hygiene, Dependabot, CODEOWNERS & templates
 ├── .agents/
 │   ├── plugins/marketer/              # Plugin adapter, safety hooks & auditor/guardian/operator agents
-│   └── skills/                        # Domain playbooks (google/meta ads, tidyfactor-seo, tidyfactor-marketing)
-├── tests/
-│   └── test_core.py                   # Automated pytest verification suite
+│   └── skills/                        # 13 domain skills (ads, organic, SEO, research, prospecting, video)
+├── tests/                             # 15 automated pytest suites (runtime, AI, ads, HTMX, AV/video)
 ├── tools/
 │   ├── google_ads/                    # tools_config.yaml, gaql_library.yaml & qahera_report_template.html
+│   ├── oauth_bridge/                  # Zero-storage PHP OAuth callback relay
 │   ├── doc-craft/                     # Multi-format PDF, HTML, DOCX & PPTX engine
 │   ├── scout/                         # Social channel & SMTP email verification
 │   ├── seo_landing_audit.py           # Deterministic HTML SEO, Schema JSON-LD & TTFB preflight
@@ -118,7 +147,9 @@ Agent-Marketer/
 │   ├── merge_prospects_master.py      # Generic multi-CSV deduplicator & Excel merger
 │   └── export_crm.py                  # HubSpot, Zoho, Salesforce & Google Contacts exporter
 ├── web/
-│   └── app.py                         # Local FastAPI + Uvicorn discovery dashboard
+│   ├── app.py                         # FastAPI + Uvicorn entrypoint (/ and /ui)
+│   ├── htmx_routes.py                 # HTMX router aggregator
+│   └── htmx/                          # 13 modular UI panels (overview, ads, publishing, video-studio, settings)
 └── data/
     └── examples/                      # Synthetic schema fixtures (runtime client data is git-ignored)
 ```
@@ -168,7 +199,12 @@ agent-marketer meta status
 agent-marketer meta probe --account act_<id>
 agent-marketer meta insights --account act_<id> --range last_7d
 agent-marketer meta sweep --range last_7d
+agent-marketer meta rules list --account act_<id>
+agent-marketer meta watchdog --account act_<id>
 agent-marketer google status
+agent-marketer video env --with-remotion
+agent-marketer video remotion check
+agent-marketer audio synthesize --text "Welcome" --out data/vo.mp3
 ```
 
 #### Meta Ads Credential Setup Matrix
@@ -186,7 +222,13 @@ agent-marketer google status
 | Domain | Primary Skill | Execution Layer | Key Deliverables |
 |---|---|---|---|
 | **Google Ads Growth** | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `google-ads-mcp` + `pipeboard-ads` + Editor CSV | `data/reports/google_ads/*.html, *.md, *.csv` |
-| **Meta Ads Growth** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | `data/reports/meta_ads/*.html, *.md` |
+| **Meta Ads Growth** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `TokenVault` + `meta-ads` + `pipeboard-ads` + `adspirer-analytics` | `data/reports/meta_ads/*.html, *.md` |
+| **Meta Organic Publishing** | [meta-organic-publishing](.agents/skills/meta-organic-publishing/SKILL.md) | Graph API `v21.0` + `MetaPublisherService` | Scheduled FB/IG posts, Stories, Reels |
+| **OpenAI / ChatGPT Ads** | [openai-ads-performance](.agents/skills/openai-ads-performance/SKILL.md) | Ads Manager + user-provided exports | `data/reports/openai_ads/*.html, *.md, *.csv` |
+| **Landing Page Architect** | [landing-page-architect](.agents/skills/landing-page-architect/SKILL.md) | UI engines + mandatory `tidyfactor-seo` preflight | Conversion-ready landing pages |
+| **AI Video Production** | [alwkala-video-studio](.agents/skills/alwkala-video-studio/SKILL.md) | `VideoStudioService` + `AudioStudio` + `Veo` / `Flow` / `FFmpeg` | Storyboards, `shots.csv`, `plan.json`, `.mp4` |
+| **Remotion Brand Videos** | [remotion-brand-video-studio](.agents/skills/remotion-brand-video-studio/SKILL.md) | `templates/remotion-brand-video-boilerplate/` + `toolchains/remotion/` | Safe-zone `9:16` Arabic/EN Reels |
+| **Agency Operations** | [agency-ops](.agents/skills/agency-ops/SKILL.md) | `MarketingRuntime` + `QAHERA-PRINT-001` | Onboarding sprints, audits & proposals |
 | **Direct-Response Copy & CRO** | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | CDL Layer + 7-Axis Self-Critique (`P/H/E/S/R/V/D`) | Ad matrices, landing wireframes, email flows |
 | **Market & Competitor Intel** | [market-research](.agents/skills/market-research/SKILL.md) | `crawl4ai` + `scrapegraphai` (`requirements.txt`) | `data/crawls/*.json`, `data/insights/*.json` |
 | **B2B Lead Pipeline** | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `tools/prospect_pipeline.py` + `tools/scout/` | `data/prospects/*.xlsx, *.sqlite3` |

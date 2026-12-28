@@ -6,7 +6,7 @@
 
 **An AI-powered Marketing Intelligence and Growth Operations Platform that connects market research, paid acquisition, B2B prospecting, and executive decision-making in one auditable workflow.**
 
-<span class="status-badge status-implemented">IMPLEMENTED v0.15.0</span>
+<span class="status-badge status-implemented">IMPLEMENTED v0.18.0</span>
 <span class="status-badge status-external">MCP & LLM INTEGRATIONS</span>
 
 - **From marketing data to commercial decisions.**
@@ -34,6 +34,18 @@
     <span class="qhr-pillar-title">Executive Intelligence</span>
     <span class="qhr-pillar-desc">QAHERA-PRINT-001 A4 HTML dossiers and doc-craft exports.</span>
   </a>
+  <a class="qhr-pillar-card" href="architecture/ai-engine/">
+    <span class="qhr-pillar-title">Core AI Engine</span>
+    <span class="qhr-pillar-desc">Unified Gemini, OpenAI, and LlamaCpp router with circuit-breaker failover.</span>
+  </a>
+  <a class="qhr-pillar-card" href="architecture/htmx-dashboard/">
+    <span class="qhr-pillar-title">HTMX Dashboard</span>
+    <span class="qhr-pillar-desc">Unified RTL/Dark workspace, TokenVault, Ads Studios & 7-tab Settings Hub.</span>
+  </a>
+  <a class="qhr-pillar-card" href="content-and-cro/video-studio/">
+    <span class="qhr-pillar-title">Video Studio & Remotion</span>
+    <span class="qhr-pillar-desc">Arabic Reels motion library, Veo/Flow providers & 3-layer audio mastering.</span>
+  </a>
 </div>
 
 Engineered and maintained by **[Alwkala Digital Agency](https://alwkala.com)** in collaboration with educational and technology ecosystem partners **[digital360.work](https://digital360.work)** and **[ePlusWeb.com](https://eplusweb.com)**.
@@ -54,13 +66,12 @@ To keep technical boundaries clear, **Agent-Marketer** separates the **software 
 
 ```mermaid
 flowchart LR
-    U["Operator / Consultant / Agency"] --> AG["Agent-Marketer Workspace (agent.md + plugins/marketer)"]
-    AG --> MI["Marketing Intelligence (tidyfactor-marketing + tidyfactor-seo)"]
-    AG --> PA["Paid Acquisition (Google Ads + Meta Ads MCP)"]
-    AG --> BP["B2B Prospecting (discover_prospects.py + Scout + SQLite)"]
-    AG --> EX["Executive Reporting (QAHERA-PRINT-001 + doc-craft)"]
-    PA --> G["Google Ads / Pipeboard / Adspirer"]
-    BP --> CRM["HubSpot / Zoho / Salesforce / Google Contacts"]
+    U["Operator / Agency"] --> AG["MarketingRuntime (v0.18.0) + HTMX Dashboard"]
+    AG --> AI["AIEngine (Gemini / OpenAI / LlamaCpp)"]
+    AG --> PA["Paid Ads (Google / Meta / TokenVault / CSV Studio)"]
+    AG --> VS["Video & Audio Studio (Remotion / Veo / FFmpeg)"]
+    AG --> BP["B2B Prospecting (Scout + SQLite) & SEO"]
+    AG --> EX["Executive Reports (QAHERA-PRINT-001 + doc-craft)"]
 ```
 
 ## Quick Navigation by Role

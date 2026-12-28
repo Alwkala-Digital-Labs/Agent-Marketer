@@ -7,6 +7,12 @@ This matrix distinguishes code in this repository from skills, external connecto
 | Capability | What exists now | Maturity / boundary |
 | --- | --- | --- |
 | **Agent runtime and host interfaces** | `MarketingRuntime`, Python SDK, CLI, MCP `stdio`, HTTP/OpenAPI Sidecar | `IMPLEMENTED`; local runtime does not orchestrate the host agent lifecycle |
+| **Core AI Engine (`AIEngine`)** | `src/agent_marketer/ai/` (`Gemini`, `OpenAI`, `LlamaCpp`), failover router, `ai_request_log`, `AgentLoop` | `IMPLEMENTED`; external LLM keys optional when using local `llama.cpp` |
+| **Unified `FastAPI + HTMX` Dashboard** | 13 modules in `web/htmx/`, 6+1 Settings Hub tabs, `run=1` zero-auto-fetch, CSRF & UI token guards | `IMPLEMENTED` |
+| **Encrypted `TokenVault` & OAuth Bridge** | Fernet-encrypted SQLite vault (`meta`, `google_ads`), `/auth/{meta,google}/*`, PHP relay (`tools/oauth_bridge/`) | `IMPLEMENTED` |
+| **Google Ads Studio & GAQL** | `GoogleAdsClient`, `GoogleAdsBuilder` (`Easy/Advanced Mode`), Editor CSV compilation (`Paused` default) | `IMPLEMENTED` + `EXTERNAL INTEGRATION` |
+| **Meta Publishing, Rules & Watchdog** | `MetaPublisherService`, `adrules_library`, `Watchdog`, `meta_inbox_automation_pack.yaml`, `meta-organic-publishing` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` |
+| **Video & Audio Studio (`Remotion` Bridge)** | `alwkala-video-studio`, `remotion-brand-video-studio`, `VideoStudioService`, `AudioStudio`, `av_providers.py`, `toolchains/remotion/` | `IMPLEMENTED`; paid generation (`Veo`/`custom_http`) requires keys & approval |
 | **Skill discovery and routing** | `SkillsRegistry` lists, inspects, loads references, and resolves intent from `.agents/skills/` | `IMPLEMENTED`; routing is lexical/metadata based, not an autonomous planner |
 | **Technical SEO** | `tools/seo_landing_audit.py`, runtime SEO service, `tidyfactor-seo` skill | `IMPLEMENTED`; read-only checks, public URLs/files within configured boundaries |
 | **B2B prospecting** | Discovery scripts, Scout, SQLite pipeline, runtime query/export | `IMPLEMENTED` across repository tools; external crawling depends on optional tools and public sources |

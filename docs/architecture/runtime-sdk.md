@@ -1,6 +1,6 @@
 # Embeddable Runtime, SDK & Sidecar Architecture
 
-**Agent-Marketer** (`v0.16.0+`) is the framework/runtime layer that equips compatible coding-agent hosts with marketing skills and operations. It can also be embedded into Python services, web applications, desktop clients, and MCP-compatible orchestrators. The host still owns general agent orchestration and lifecycle.
+**Agent-Marketer** (`v0.18.0`) is the framework/runtime layer that equips compatible coding-agent hosts with marketing skills and operations. It now includes a unified `AIEngine` (`MarketingRuntime.ai`), encrypted multi-platform `TokenVault`, `MetaPublisherService`, `GoogleAdsBuilder`, and `VideoStudioService` / `AudioStudioService` alongside CLI, HTTP Sidecar (`/v1/video/remotion/*`), and MCP (`video_remotion_*`).
 
 ---
 
@@ -77,7 +77,7 @@ All endpoints return a consistent JSON envelope:
   "data": {},
   "error": null,
   "meta": {
-    "version": "0.16.0",
+    "version": "0.18.0",
     "mode": "read_only"
   }
 }
