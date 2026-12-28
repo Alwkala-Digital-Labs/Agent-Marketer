@@ -8,6 +8,7 @@ from typing import Any
 
 from fastapi import APIRouter, Form, Header
 from fastapi.responses import HTMLResponse
+from web.htmx.common import ICON_ALERT, ICON_CHART, ICON_DOC, esc, require_csrf, select_options
 
 from agent_marketer.core.context import WorkspaceContext
 from agent_marketer.core.safety import SafetyManager
@@ -15,7 +16,6 @@ from agent_marketer.integrations.env_loader import load_repo_env
 from agent_marketer.integrations.meta_client import MetaGraphClient
 from agent_marketer.integrations.meta_token_vault import TokenVault
 from agent_marketer.modules.meta_publisher import MetaPublisherService
-from web.htmx.common import ICON_ALERT, ICON_CHART, ICON_DOC, bdi, esc, require_csrf, select_options
 
 
 def _list_campaign_plans(workspace: Path) -> list[tuple[str, str]]:
@@ -62,6 +62,7 @@ def register_publishing_routes(router: APIRouter, workspace: Path) -> None:
             ("ig_story", "ستوري — إنستغرام (HTTPS)"),
         )
         kind_html = select_options(kind_opts, "fb_photo")
+        plan_options_html = plan_html or "<option value=''>لا توجد خطط JSON</option>"
 
         return HTMLResponse(
             "<div class='qhr-hero'><div><h1>النشر والحملات</h1><p>أتمتة النشر العضوي وإنشاء الحملات بوضع <bdi dir='ltr'>PAUSED</bdi></p></div>"
@@ -88,7 +89,7 @@ def register_publishing_routes(router: APIRouter, workspace: Path) -> None:
             f"<div class='qhr-toolbar'><strong>إنشاء حملة</strong>{ICON_CHART}</div>"
             "<form hx-post='/ui/actions/publish-campaign' hx-target='#pub-camp-result' hx-indicator='#global-spin' style='display:grid;gap:8px;margin-top:8px;'>"
             f"<label>الحساب<select class='qhr-input' name='account_id'>{acc_html}</select></label>"
-            f"<label>ملف الخطة<select class='qhr-input' name='plan_path'>{plan_html or '<option value=\"\">لا توجد خطط JSON</option>'}</select></label>"
+            f"<label>ملف الخطة<select class='qhr-input' name='plan_path'>{plan_options_html}</select></label>"
             "<div class='qhr-actions'>"
             "<button class='qhr-btn qhr-btn-secondary' type='submit' name='dry_run' value='1'>معاينة</button>"
             "<button class='qhr-btn qhr-btn-ok' type='submit' name='dry_run' value='0' hx-confirm='تأكيد إنشاء الحملة بوضع PAUSED؟'>إنشاء</button>"
