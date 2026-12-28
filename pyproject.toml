@@ -55,6 +55,13 @@ all = [
 [project.scripts]
 agent-marketer = "agent_marketer.cli:main"
 
+[project.urls]
+Homepage = "https://alwkala-digital-labs.github.io/Agent-Marketer/"
+Repository = "https://github.com/Alwkala-Digital-Labs/Agent-Marketer"
+Documentation = "https://alwkala-digital-labs.github.io/Agent-Marketer/"
+Changelog = "https://github.com/Alwkala-Digital-Labs/Agent-Marketer/blob/main/CHANGELOG.md"
+Issues = "https://github.com/Alwkala-Digital-Labs/Agent-Marketer/issues"
+
 [tool.setuptools]
 package-dir = { "" = "src" }
 

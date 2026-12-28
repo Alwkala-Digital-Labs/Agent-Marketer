@@ -269,6 +269,21 @@ agent-marketer audio synthesize --text "Welcome" --out data/vo.mp3
 
 ---
 
+## Alwkala Digital Labs Ecosystem
+
+`Agent-Marketer` is part of **[Alwkala Digital Labs](https://github.com/Alwkala-Digital-Labs)**, the AI research, product engineering, and open-source development arm of **[Alwkala Digital Agency](https://alwkala.com/agency/home)** (Cairo):
+
+| Project / Model | Focus | Link |
+|---|---|---|
+| **Akhet-Ra (آخت-رع)** | Local-first AI runtime with persistent SQLite memory & strict context isolation | [Overview](https://alwkala.com/akhet-ra/) · [AR](https://alwkala.com/akhet-ra/?lang=ar) |
+| **alwkala/Akhet-Ra1** | 4.2B Arabic-aware local language model (`GGUF`, `llama.cpp`) | [Hugging Face](https://huggingface.co/alwkala/Akhet-Ra1) |
+| **alwkala/Aton** | 2B bilingual edge agent & multimodal model (`Qwen3.5-2B` + optional `CLIP`) | [Hugging Face](https://huggingface.co/alwkala/Aton) |
+| **Qahera UI Kit** | Executable design language & component registry for agents and humans | [Site](https://alwkala.com/qahera/) · [Showcase](https://alwkala.com/qahera/showcase/) |
+| **ALWKALA Creative Studios** | AI creative suite & Ad Lab for prompt engineering and visual generation | [Studios](https://alwkala.com/studios/) |
+| **ClientX & SHAHEEN-OPS** | Agency operations & client delivery management platforms | [ClientX](https://alwkala.com/agency/products/clientx) · [All Products](https://alwkala.com/agency/products) |
+
+---
+
 ## Built On & Upstream Projects
 
 `Agent-Marketer` builds on and integrates the following open-source projects, design kits, and MCP ecosystems:
