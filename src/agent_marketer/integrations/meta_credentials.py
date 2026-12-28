@@ -104,7 +104,7 @@ class MetaOAuthManager:
         scopes: str = META_READ_SCOPES,
     ) -> None:
         self.vault = vault
-        self.app_id = (app_id or vault.get_setting("META_APP_ID", "1824459495493006")).strip()
+        self.app_id = (app_id or vault.get_setting("META_APP_ID", "")).strip()
         self.app_secret = (app_secret or vault.get_setting("META_APP_SECRET")).strip()
         bridge = vault.get_setting("OAUTH_BRIDGE_BASE_URL").rstrip("/")
         default_redir = f"{bridge}/auth/meta/callback" if bridge else "https://alwkala.com/auth/meta/callback"

@@ -103,7 +103,7 @@ def test_sync_portfolio_and_sweep(tmp_path: Path) -> None:
         return resp
 
     with patch("urllib.request.urlopen", side_effect=fake_urlopen):
-        synced = client.sync_portfolio_accounts("935602326507574", "sys-tok")
+        synced = client.sync_portfolio_accounts("100000000000001", "sys-tok")
         assert len(synced) == 2
         sweep = client.sweep_portfolio(date_preset="last_7d")
         assert len(sweep) == 2
@@ -133,7 +133,7 @@ def test_sync_portfolio_and_sweep(tmp_path: Path) -> None:
 
 def test_objective_aware_messaging_results_currency_and_adsets(tmp_path: Path) -> None:
     vault = TokenVault(db_path=tmp_path / "tokens.db", encryption_key="test-key")
-    vault.store_token("act_1693", "tok-1693", "user_token", client_slug="PapaGendo_Fawry", platform="meta")
+    vault.store_token("act_1693", "tok-1693", "user_token", client_slug="Demo_Client", platform="meta")
     client = MetaGraphClient(vault=vault, app_secret="sec")
 
     def fake_urlopen(url: str, timeout: int = 20):
@@ -211,7 +211,7 @@ def test_objective_aware_messaging_results_currency_and_adsets(tmp_path: Path) -
         else:
             resp.read.return_value = json.dumps({
                 "id": "act_1693",
-                "name": "PapaGendo_Fawry",
+                "name": "Demo_Client",
                 "account_status": 1,
                 "disable_reason": 0,
                 "currency": "EGP",

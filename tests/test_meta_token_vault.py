@@ -18,14 +18,14 @@ def test_token_vault_encrypts_and_audits_without_leaking_secret(tmp_path: Path) 
     raw_token = "EAAG_SUPER_SECRET_TOKEN_VALUE"
 
     vault.store_token(
-        account_id="act_1702132926919975",
+        account_id="act_100000000000001",
         access_token=raw_token,
         provider_type="partner_agency",
         scopes="ads_read,ads_management",
         page_id="100261266980530",
     )
 
-    stored = vault.get_token("act_1702132926919975")
+    stored = vault.get_token("act_100000000000001")
     assert stored is not None
     assert stored.access_token == raw_token
     assert stored.provider_type == "partner_agency"
@@ -54,13 +54,13 @@ def test_capability_probe_success(tmp_path: Path) -> None:
     vault = TokenVault(db_path=tmp_path / "tokens.db", encryption_key="test-key")
     mock_resp = MagicMock()
     mock_resp.read.return_value = json.dumps(
-        {"id": "act_1702132926919975", "name": "Ayman Abdel Maged", "currency": "EGP", "account_status": 1}
+        {"id": "act_100000000000001", "name": "Demo Account", "currency": "EGP", "account_status": 1}
     ).encode("utf-8")
     mock_resp.__enter__.return_value = mock_resp
 
     with patch("urllib.request.urlopen", return_value=mock_resp):
-        res = probe_account("1702132926919975", "tok", "partner_agency", vault=vault)
+        res = probe_account("100000000000001", "tok", "partner_agency", vault=vault)
 
     assert res.ok is True
-    assert res.account_id == "act_1702132926919975"
+    assert res.account_id == "act_100000000000001"
     assert res.currency == "EGP"

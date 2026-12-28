@@ -1,0 +1,93 @@
+# Multi-Vertical, Multi-Aspect-Ratio Video & Audio Playbooks (Brand-Agnostic)
+version: "1.0"
+
+playbooks:
+  social_reels_energetic:
+    label: "Social Reels / Shorts Paid (9:16)"
+    aspect_ratio: "9:16"
+    width: 1080
+    height: 1920
+    fps: 30
+    cut_rhythm_sec: [1.5, 3.0]
+    target_lufs: -14.0
+    safe_margins:
+      top: 270
+      bottom: 672
+      side: 65
+    typography_scale:
+      logo_width_pct: 0.34
+      show_header_logo: false
+      show_footer_overlay: false
+      h1_px: 108
+      h2_px: 84
+      ribbon_px: 48
+      callout_px: 44
+      cta_px: 42
+      min_floor_px: 40
+    motion_style: "remotion_reels_motion"
+
+  reels_organic:
+    label: "Social Reels Organic (9:16)"
+    aspect_ratio: "9:16"
+    width: 1080
+    height: 1920
+    fps: 30
+    cut_rhythm_sec: [1.5, 3.0]
+    target_lufs: -14.0
+    safe_margins:
+      top: 220
+      bottom: 380
+      side: 65
+    typography_scale:
+      logo_width_pct: 0.36
+      show_header_logo: false
+      show_footer_overlay: false
+      h1_px: 104
+      h2_px: 80
+      ribbon_px: 46
+      callout_px: 42
+      cta_px: 40
+      min_floor_px: 40
+    motion_style: "remotion_reels_motion"
+
+  commercial_product_promo:
+    label: "Commercial Product Ad (4:5 / 9:16)"
+    aspect_ratio: "4:5"
+    width: 1080
+    height: 1350
+    fps: 30
+    cut_rhythm_sec: [2.0, 3.0]
+    target_lufs: -14.0
+    safe_margins:
+      top: 100
+      bottom: 140
+      side: 60
+    motion_style: "hero_badge_and_price_reveal"
+
+  b2b_explainer:
+    label: "B2B / SaaS Explainer (16:9)"
+    aspect_ratio: "16:9"
+    width: 1920
+    height: 1080
+    fps: 30
+    cut_rhythm_sec: [3.0, 5.0]
+    target_lufs: -16.0
+    safe_margins:
+      top: 72
+      bottom: 96
+      side: 96
+    motion_style: "clean_callout_cards"
+
+  minimal_saas:
+    label: "Minimal Product Demo (1:1)"
+    aspect_ratio: "1:1"
+    width: 1080
+    height: 1080
+    fps: 30
+    cut_rhythm_sec: [2.0, 3.5]
+    target_lufs: -14.0
+    safe_margins:
+      top: 80
+      bottom: 100
+      side: 60
+    motion_style: "swiss_grid_card"

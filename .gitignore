@@ -49,6 +49,7 @@ site/
 .agents/teamwork/
 tools/doc-craft/output/
 unsloth-tmp/
+work/
 
 # IDE
 .vscode/

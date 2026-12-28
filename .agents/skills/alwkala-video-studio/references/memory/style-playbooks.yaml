@@ -1,0 +1,43 @@
+# Alwkala Video Studio — Style Playbooks (OpenMontage Pattern)
+# <!-- last-verified: 2026-12-17 -->
+
+playbooks:
+  clean-professional:
+    mood: "Crisp, modern corporate & SaaS product clarity"
+    palette: ["#0F172A", "#2563EB", "#F8FAFC", "#FFE066"]
+    fonts: { display: "Tmanya Display", body: "Cairo" }
+    lighting: "Softbox studio, clean rim light, high key clarity"
+    camera: "Locked-off MS, slow push-in (1.0 -> 1.08), clean UI split"
+    negative_prompt: "cluttered background, neon chaos, warped text, watermark"
+
+  flat-motion-graphics:
+    mood: "Energetic 2D/3D explainer & social retention"
+    palette: ["#111827", "#10B981", "#FFFFFF", "#F59E0B"]
+    fonts: { display: "Tmanya Display", body: "Cairo" }
+    lighting: "Flat diffused studio or isometric ambient"
+    camera: "Snappy 1.5-3s cuts, controlled orbit, clean negative space"
+    negative_prompt: "photoreal clutter, shaky handheld, dark muddy shadows"
+
+  minimalist-diagram:
+    mood: "Educational & step-by-step technical clarity"
+    palette: ["#FAFAFA", "#1E293B", "#3B82F6", "#E2E8F0"]
+    fonts: { display: "Cairo", body: "Cairo" }
+    lighting: "Even bright studio, zero harsh shadows"
+    camera: "Screen zoom_rect, static wide, slow pan"
+    negative_prompt: "decorative noise, busy textures, unreadable overlays"
+
+  cinematic-dark:
+    mood: "Dramatic storytelling, luxury & brand films"
+    palette: ["#09090B", "#D97706", "#F4F4F5", "#78350F"]
+    fonts: { display: "Tmanya Display", body: "Cairo" }
+    lighting: "Chiaroscuro, golden hour rim light, volumetric haze"
+    camera: "35mm/85mm shallow DOF, slow tracking, deliberate dolly-in"
+    negative_prompt: "flat TV lighting, oversaturated plastic look, jump cuts"
+
+  mena-editorial:
+    mood: "Warm, culturally grounded MENA commercial & lifestyle"
+    palette: ["#1C1917", "#B45309", "#FEF3C7", "#FFFFFF"]
+    fonts: { display: "Tmanya Display", body: "Cairo" }
+    lighting: "Warm natural sunlight, architectural shadows, inviting skin tones"
+    camera: "Handheld micro-movement, medium close-up, cut-on-action"
+    negative_prompt: "generic Western stock tropes, cold sterile blue cast"

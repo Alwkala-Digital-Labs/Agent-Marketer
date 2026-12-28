@@ -48,6 +48,32 @@ SKILL_RUNTIME_CAPABILITIES: dict[str, dict[str, Any]] = {
         "safety_tier": "approval_gated",
         "runtime_actions": ["seo.audit_url", "prospects.query", "reports.render_qahera_html"],
     },
+    "alwkala-video-studio": {
+        "safety_tier": "local",
+        "runtime_actions": [
+            "video.check_env",
+            "video.validate_shots",
+            "video.validate_plan",
+            "video.probe_media",
+            "video.render_plan",
+            "video.remotion_check",
+            "video.remotion_init",
+            "video.remotion_validate",
+            "video.remotion_render",
+        ],
+    },
+    "remotion-brand-video-studio": {
+        "safety_tier": "local",
+        "runtime_actions": [
+            "video.remotion_check",
+            "video.remotion_init",
+            "video.remotion_validate",
+            "video.remotion_configure",
+            "video.remotion_render",
+            "video.remotion_stills",
+            "video.remotion_captions",
+        ],
+    },
 }
 
 

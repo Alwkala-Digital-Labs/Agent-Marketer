@@ -117,14 +117,14 @@ Save both outputs to `data/reports/meta_ads/<account_id>_<start>_to_<end>_<slug>
 ## Direct Meta Graph API Fallback & Production Guardrails
 
 1. **Direct Official Meta Graph API Fallback (`graph.facebook.com/v21.0`):**
-   - When `adspirer-analytics` is unsigned-in/quota-limited or `pipeboard-ads` is scoped to a different account allowlist (and `meta-ads` remote OAuth MCP is not mounted in `<mcp_servers>`), always check the encrypted local `TokenVault` (`data/meta_tokens.db`, `TOKEN_ENCRYPTION_KEY` in `.env`, which holds `partner_agency` accounts under Agency Business `935602326507574` / App `1824459495493006`) via `MetaGraphClient` (`appsecret_proof` + `X-Business-Use-Case-Usage` awareness) or the read-only CLI.
+   - When `adspirer-analytics` is unsigned-in/quota-limited or `pipeboard-ads` is scoped to a different account allowlist (and `meta-ads` remote OAuth MCP is not mounted in `<mcp_servers>`), always check the encrypted local `TokenVault` (`data/meta_tokens.db`, `TOKEN_ENCRYPTION_KEY` in `.env`, which holds `partner_agency` accounts under Agency Business `<business_id>` / App `<app_id>`) via `MetaGraphClient` (`appsecret_proof` + `X-Business-Use-Case-Usage` awareness) or the read-only CLI.
    - **Windows CLI Invocation:** If `agent-marketer` is not installed globally in the active Python environment, run with `PYTHONPATH="src"` (or `.venv\Scripts\python.exe`):
      - `$env:PYTHONPATH="src"; py -3 -m agent_marketer.cli meta status`
      - `agent-marketer meta status` (lists stored accounts & `expires_soon` `< 7d` warnings)
      - `agent-marketer meta probe --account act_<id>` (checks `account_status`, `currency`, `spend_cap`, `balance`)
      - `agent-marketer meta insights --account act_<id> --range last_7d --level campaign`
      - `agent-marketer meta sweep --range last_7d` (portfolio-wide spend, CTR, and `Frequency > 4.0x` fatigue check)
-     - `agent-marketer meta permissions --account act_<id>` (verifies granted scopes; if `Invalid appsecret_proof` occurs, verify `TokenVault` `META_APP_SECRET` matches the 32-char secret in `.env` and `GET /app` matches `1824459495493006`)
+     - `agent-marketer meta permissions --account act_<id>` (verifies granted scopes; if `Invalid appsecret_proof` occurs, verify `TokenVault` `META_APP_SECRET` matches the 32-char secret in `.env` and `GET /app` matches `<app_id>`)
      - `agent-marketer meta publish-campaign --plan <json> --dry-run` (and `--yes` to create `PAUSED` campaigns/adsets/creatives/ads; relative `image_path` values resolve inside `data/`, e.g. `reports/meta_ads/...`)
      - `agent-marketer meta rules list --account act_<id>` & `meta rules create-schedule --account act_<id> --entities <ids> --start <HH:MM> --pause <HH:MM> [--days 0..6] --dry-run`
      - `agent-marketer meta watchdog --account act_<id> [--range last_3d] [--max-cpa <val>]` (checks `remaining_cap` runway, `Frequency`, `CTR`, and `Cost/Result`)
@@ -133,9 +133,9 @@ Save both outputs to `data/reports/meta_ads/<account_id>_<start>_to_<end>_<slug>
    - **Never print, log, or commit raw tokens.**
    - Always inspect `amount_spent,spend_cap,balance` on `act_<id>` during initial diagnostics; an `ACTIVE` campaign with `0` recent spend is frequently blocked by a reached `spend_cap`.
    - **Partner vs. Partial-Access Routing & Full-Asset Scopes:**
-     - If the agency user only has `Partial access: Basic` on a client Business Portfolio (`System Users` hidden), use a scoped User Token (`ALWKALA Ads Platform` `1824459495493006`) for immediate access while requesting the client to add Agency Business ID `935602326507574` as a **Partner** for permanent `Employee System User` management.
+     - If the agency user only has `Partial access: Basic` on a client Business Portfolio (`System Users` hidden), use a scoped User Token (`<your_meta_app>` `<app_id>`) for immediate access while requesting the client to add Agency Business ID `<business_id>` as a **Partner** for permanent `Employee System User` management.
      - `ads_read`/`ads_management` alone only access `me/adaccounts`; include `business_management`, `pages_show_list`, `pages_read_engagement`, `pages_manage_ads`, and `instagram_basic` to access Pages and Business Portfolios.
-     - If a legacy Meta App lacks Marketing API (`"All available use cases have been added"`), create a new **Business** App under `935602326507574` using `https://alwkala.com/agency/{privacy,terms,data-deletion}` and `https://alwkala.com/auth/meta/callback`, and pursue **Business Verification** + staged **App Review** (`ads_read` first).
+     - If a legacy Meta App lacks Marketing API (`"All available use cases have been added"`), create a new **Business** App under `<business_id>` using `https://your-domain.example/agency/{privacy,terms,data-deletion}` and `https://your-domain.example/auth/meta/callback`, and pursue **Business Verification** + staged **App Review** (`ads_read` first).
 2. **Verified Meta Graph API Error Resolutions:**
    - **`error_subcode: 1487790` (`WITH_ISSUES` Creative on `create_ad`):** Always check `meta_ads_get_creative_details(creative_id)` first; if top-level `status` is `WITH_ISSUES`, never retry `create_ad`. For `CONVERSATIONS` Carousel creatives that flip to `WITH_ISSUES` despite valid `1080×1080` `image_hash` values, create the Carousel ad directly in Meta Ads Manager via the `browser` subagent instead of burning MCP quota on rebuild retries.
    - **`error_subcode: 1870189` (Advantage+ Audience Age):** When `targeting_automation: {"advantage_audience": 1}` is enabled, `age_max` must be `65`; pass the desired upper age in `"age_range": [min, max]` as a suggestion.

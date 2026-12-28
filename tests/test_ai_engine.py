@@ -49,7 +49,7 @@ def test_provider_router_priority_failover_and_telemetry(tmp_path: Path, monkeyp
 
     logs = vault.recent_ai_requests(limit=5)
     assert len(logs) == 2
-    assert {l["status"] for l in logs} == {"ok", "error"}
+    assert {entry["status"] for entry in logs} == {"ok", "error"}
 
 
 def test_agent_loop_tool_use_and_pydantic_self_repair(tmp_path: Path, monkeypatch) -> None:

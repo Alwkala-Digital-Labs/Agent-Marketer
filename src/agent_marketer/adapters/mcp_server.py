@@ -87,6 +87,132 @@ def build_mcp_dispatcher(context: WorkspaceContext) -> dict[str, Callable[..., A
         """Read aggregated, redacted runtime lifecycle summary from the local workspace audit log."""
         return runtime.envelope(runtime.audit_summary())
 
+    def video_check_env(with_hyperframes: bool = False, with_remotion: bool = False) -> dict[str, Any]:
+        """Check local video studio readiness (ffmpeg, ffprobe, Node.js, Remotion, bundled Arabic fonts, and Python packages)."""
+        return runtime.envelope(runtime.video.check_env(with_hyperframes=with_hyperframes, with_remotion=with_remotion))
+
+    def video_validate_shots(
+        csv_file: str | None = None,
+        csv_text: str | None = None,
+        target: float | None = None,
+        max_clip: float | None = None,
+        handles: float = 1.0,
+        wps: float = 2.5,
+        bible: str | None = None,
+    ) -> dict[str, Any]:
+        """Validate a shot-list CSV (workspace path or inline csv_text) against duration, WPM, and continuity rules."""
+        supplied = sum(v is not None for v in (csv_file, csv_text))
+        if supplied != 1:
+            raise ValueError("Supply exactly one of csv_file or csv_text")
+        return runtime.envelope(
+            runtime.video.validate_shots(
+                csv_file,
+                csv_text=csv_text,
+                target=target,
+                max_clip=max_clip,
+                handles=handles,
+                wps=wps,
+                bible=bible,
+            )
+        )
+
+    def video_validate_plan(plan_file: str) -> dict[str, Any]:
+        """Validate a workspace video edit plan (JSON/YAML) without invoking ffmpeg."""
+        return runtime.envelope(runtime.video.validate_plan(plan_file))
+
+    def video_probe_media(media_file: str) -> dict[str, Any]:
+        """Probe a workspace media file (video/audio) using ffprobe."""
+        return runtime.envelope(runtime.video.probe_media(media_file))
+
+    def video_remotion_init(
+        client: str,
+        campaign: str,
+        output_root: str | None = None,
+        brand: dict[str, Any] | None = None,
+        assets: dict[str, Any] | None = None,
+        timeline: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Scaffold a tenant-isolated Remotion project linked to the shared workspace runtime."""
+        return runtime.envelope(
+            runtime.video.remotion_init_project(
+                client,
+                campaign,
+                output_root=output_root,
+                brand=brand,
+                assets=assets,
+                timeline=timeline,
+            )
+        )
+
+    def video_remotion_validate(project_dir: str) -> dict[str, Any]:
+        """Validate a workspace Remotion project (brand.json, assets.json, timeline.json)."""
+        return runtime.envelope(runtime.video.remotion_validate_project(project_dir))
+
+    def video_remotion_configure(
+        project_dir: str,
+        brand: dict[str, Any] | None = None,
+        assets: dict[str, Any] | None = None,
+        timeline: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Update brand.json, assets.json, or timeline.json in a workspace Remotion project and revalidate."""
+        return runtime.envelope(
+            runtime.video.remotion_configure_project(project_dir, brand=brand, assets=assets, timeline=timeline)
+        )
+
+    def video_remotion_render(
+        project_dir: str,
+        output_file: str = "out/final.mp4",
+        composition_id: str = "BrandVideo",
+        concurrency: int | None = None,
+        gl: str | None = None,
+        frames_range: str | None = None,
+        scale: float | None = None,
+        dry_run: bool = True,
+    ) -> dict[str, Any]:
+        """Validate and optionally render a workspace Remotion project (defaults to dry_run=True)."""
+        return runtime.envelope(
+            runtime.video.remotion_render_project(
+                project_dir,
+                output_file=output_file,
+                composition_id=composition_id,
+                concurrency=concurrency,
+                gl=gl,
+                frames_range=frames_range,
+                scale=scale,
+                dry_run=dry_run,
+            )
+        )
+
+    def video_remotion_stills(
+        project_dir: str,
+        frames: list[int] | None = None,
+        composition_id: str = "BrandVideo",
+        output_dir: str = "out/stills",
+        show_safe_zone: bool = False,
+        dry_run: bool = True,
+    ) -> dict[str, Any]:
+        """Render or preview QA still frames (frame 0 & mid-motion) via `remotion still`."""
+        return runtime.envelope(
+            runtime.video.remotion_render_stills(
+                project_dir,
+                frames=frames,
+                composition_id=composition_id,
+                output_dir=output_dir,
+                show_safe_zone=show_safe_zone,
+                dry_run=dry_run,
+            )
+        )
+
+    def video_remotion_captions(
+        words_file: str | None = None,
+        words: list[dict[str, Any]] | None = None,
+        output_file: str | None = None,
+    ) -> dict[str, Any]:
+        """Convert transcribe words JSON ({w,start,end}) into Remotion Caption[] format."""
+        return runtime.envelope(
+            runtime.video.build_remotion_captions(words_file, words=words, output_file=output_file)
+        )
+
     return {
         "skills_list": skills_list,
         "skills_resolve": skills_resolve,
@@ -96,6 +222,16 @@ def build_mcp_dispatcher(context: WorkspaceContext) -> dict[str, Callable[..., A
         "safety_validate_command": safety_validate_command,
         "reports_render_qahera": reports_render_qahera,
         "audit_summary": audit_summary,
+        "video_check_env": video_check_env,
+        "video_validate_shots": video_validate_shots,
+        "video_validate_plan": video_validate_plan,
+        "video_probe_media": video_probe_media,
+        "video_remotion_init": video_remotion_init,
+        "video_remotion_validate": video_remotion_validate,
+        "video_remotion_configure": video_remotion_configure,
+        "video_remotion_render": video_remotion_render,
+        "video_remotion_stills": video_remotion_stills,
+        "video_remotion_captions": video_remotion_captions,
     }
 
 

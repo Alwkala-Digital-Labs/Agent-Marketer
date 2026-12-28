@@ -1,8 +1,8 @@
 # System Operational Status
 
 > **Arabic Translation:** [status.ar.md](status.ar.md)  
-> **Last Updated:** 2026-12-13  
-> **Current Release:** `v0.17.0`  
+> **Last Updated:** 2026-12-28  
+> **Current Release:** `v0.18.0`  
 > **License:** `AGPL-3.0` (Community / Open Source) + [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md)
 
 This file summarizes the public operational status of **Agent-Marketer** components and verification gates. Client-specific datasets, reports, and credentials are strictly excluded from version control (`.gitignore`).
@@ -25,6 +25,7 @@ This file summarizes the public operational status of **Agent-Marketer** compone
 | **System-Wide AI Engine** | `src/agent_marketer/ai/`, `MarketingRuntime.ai` | `IMPLEMENTED` | `tests/test_ai_engine.py`, `agent-marketer ai health` |
 | **Encrypted `TokenVault` & OAuth Bridge** | `src/agent_marketer/integrations/`, `tools/oauth_bridge/` | `IMPLEMENTED` | `tests/test_meta_token_vault.py`, `tests/test_meta_client.py`, `tests/test_google_ads_client.py` |
 | **Google Ads CSV Studio & Settings Service** | `src/agent_marketer/modules/google_ads_builder.py`, `src/agent_marketer/core/settings_service.py` | `IMPLEMENTED` | `tests/test_google_ads_builder.py`, `tests/test_settings_service.py` |
+| **AI Video Studio & Remotion Bridge** | `src/agent_marketer/modules/{video_studio,av_providers,audio_studio}.py`, `templates/remotion-brand-video-boilerplate/` | `IMPLEMENTED` | `tests/test_av_studio.py`, `tests/test_video_studio_integration.py` |
 | **Executive Reporting (`QAHERA-PRINT-001`)** | `tools/google_ads/qahera_report_template.html`, `tools/doc-craft/` | `IMPLEMENTED` | Bilingual A4 HTML / DOCX / PPTX |
 | **Antigravity Host Package & Safety Gate** | `.agents/plugins/marketer/`, `tools/safety_gate.py` | `IMPLEMENTED` + `HOST-SPECIFIC` | `tests/test_safety_gate.py`, `tests/test_core.py` |
 | **Embeddable Runtime SDK & Sidecar** | `src/agent_marketer/`, `pyproject.toml`, `agent-marketer` CLI | `IMPLEMENTED` | `tests/test_runtime.py` |

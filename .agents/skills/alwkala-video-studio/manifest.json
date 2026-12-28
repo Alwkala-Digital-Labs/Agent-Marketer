@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.1.0",
+  "name": "alwkala-video-studio",
+  "version": "1.0.0",
+  "skill_root_anchor": "self",
+  "tools": [
+    {
+      "name": "check_shots",
+      "description": "Deterministically validates a shot-list YAML/JSON or markdown file for duration bounds, camera/motion clarity, continuity anchors, and prompt completeness.",
+      "runtime": "python",
+      "entrypoint": "scripts/check_shots.py",
+      "args": [
+        {
+          "name": "csv_file",
+          "type": "string",
+          "required": true,
+          "description": "Path to the shot-list CSV file (id,duration,type,method,assets,description,vo,status) to validate."
+        },
+        {
+          "name": "bible",
+          "type": "string",
+          "required": false,
+          "description": "Optional path to continuity bible markdown file; asset IDs must be defined there."
+        }
+      ],
+      "output_format": "json"
+    },
+    {
+      "name": "video_engine",
+      "description": "Local video preparation and legacy FFmpeg plan utility (probe, transcribe, silences, faces, matte, legacy render, srt, sheet, B-roll index/search). New final assembly uses the shared Remotion runtime.",
+      "runtime": "python",
+      "entrypoint": "scripts/video_engine.py",
+      "args": [
+        {
+          "name": "subcommand",
+          "type": "string",
+          "required": true,
+          "description": "Subcommand: probe | transcribe | silences | faces | matte | render | srt | sheet | index | search"
+        }
+      ],
+      "output_format": "json"
+    },
+    {
+      "name": "check_env",
+      "description": "Read-only pre-flight diagnostic for the shared Remotion runtime, FFmpeg/ffprobe, Python/Node, legacy HyperFrames, optional AI/ML packages, and bundled fonts/vendor assets.",
+      "runtime": "python",
+      "entrypoint": "scripts/check_env.py",
+      "args": [
+        {
+          "name": "--with-remotion",
+          "type": "boolean",
+          "required": false,
+          "description": "Check the shared workspace Remotion runtime and validate package versions."
+        },
+        {
+          "name": "--with-hyperframes",
+          "type": "boolean",
+          "required": false,
+          "description": "Also check HyperFrames availability via npx."
+        },
+        {
+          "name": "--install",
+          "type": "boolean",
+          "required": false,
+          "description": "Install imageio-ffmpeg for zero-admin local ffmpeg."
+        },
+        {
+          "name": "--full",
+          "type": "boolean",
+          "required": false,
+          "description": "With --install, also install faster-whisper, mediapipe, and edge-tts."
+        }
+      ],
+      "output_format": "json"
+    }
+  ],
+  "decision_gates": [
+    {
+      "command": "brief",
+      "persist_to": ".tidyfactor/video-brief.yaml",
+      "track_staleness": true,
+      "discovery": [
+        ".tidyfactor/video-brief.yaml",
+        "brand.yaml",
+        "brand.json"
+      ],
+      "decisions": [
+        {
+          "id": "track",
+          "question": "What type of video are we producing?",
+          "default": "commercial-ads",
+          "options": [
+            "commercial-ads",
+            "social-ugc",
+            "cinematic-story",
+            "educational-explainer",
+            "motion-3d",
+            "creative-editorial"
+          ]
+        },
+        {
+          "id": "platform_ratio",
+          "question": "What is the primary target platform and aspect ratio?",
+          "default": "9:16 (Reels/Shorts/TikTok)",
+          "options": [
+            "9:16 (Reels/Shorts/TikTok)",
+            "16:9 (YouTube/Web/TV)",
+            "1:1 or 4:5 (Feed)"
+          ]
+        },
+        {
+          "id": "duration_sec",
+          "question": "What is the target total duration?",
+          "default": "15-30s",
+          "options": [
+            "15-30s",
+            "30-60s",
+            "60-120s"
+          ]
+        },
+        {
+          "id": "ai_stack",
+          "question": "Which AI video/image generation tools are available?",
+          "default": "Multi-tool (Kling / Runway / Veo / Midjourney)",
+          "options": [
+            "Multi-tool (Kling / Runway / Veo / Midjourney)",
+            "Single-tool (Veo / Sora / Kling only)",
+            "Undecided (tool-agnostic prompts)"
+          ]
+        }
+      ]
+    }
+  ]
+}

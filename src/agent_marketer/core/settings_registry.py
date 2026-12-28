@@ -134,6 +134,52 @@ META_SETTING_SPECS: tuple[SettingSpec, ...] = (
     SettingSpec("META_DEFAULT_BUSINESS_ID", "Default Business ID", "meta", hint="معرف محفظة الأعمال الافتراضي للمزامنة"),
 )
 
+VIDEO_SETTING_SPECS: tuple[SettingSpec, ...] = (
+    SettingSpec(
+        "DEFAULT_VIDEO_PROVIDER",
+        "مزود الفيديو الافتراضي",
+        "video",
+        kind="select",
+        default="local_footage",
+        hint="المسار الافتراضي عند إنشاء مشروع جديد",
+        options=(
+            ("local_footage", "Local Footage (0 تكلفة)"),
+            ("google_flow", "Google Flow (Asset-First)"),
+            ("gemini_veo", "Gemini Veo API"),
+            ("custom_http", "Custom HTTP Endpoint"),
+        ),
+    ),
+    SettingSpec(
+        "DEFAULT_VOICE_PROVIDER",
+        "مزود الصوت الافتراضي",
+        "video",
+        kind="select",
+        default="auto",
+        hint="المزود الافتراضي لتوليد التعليق الصوتي",
+        options=(
+            ("auto", "تلقائي (حسب الأولوية)"),
+            ("edge_tts", "Edge TTS (مجاني)"),
+            ("gemini_tts", "Gemini TTS (مع التوجيه)"),
+            ("openai_tts", "OpenAI TTS"),
+            ("external_file", "ملف صوتي خارجي"),
+        ),
+    ),
+    SettingSpec(
+        "VOICE_PROVIDER_ORDER",
+        "أولوية مزودي الصوت",
+        "video",
+        default="edge_tts,gemini_tts,openai_tts,external_file",
+        hint="ترتيب الاختيار التلقائي مفصولاً بفاصلة",
+    ),
+    SettingSpec("GEMINI_VEO_MODEL", "نموذج Gemini Veo", "video", default="veo-2.0-generate-001", hint="مثال: veo-2.0-generate-001"),
+    SettingSpec("GEMINI_TTS_MODEL", "نموذج Gemini TTS", "video", default="gemini-2.5-flash-preview-tts", hint="نموذج توليد الصوت عبر Gemini"),
+    SettingSpec("OPENAI_TTS_MODEL", "نموذج OpenAI TTS", "video", default="gpt-4o-mini-tts", hint="نموذج توليد الصوت عبر OpenAI"),
+    SettingSpec("REMOTION_RUNTIME_ROOT", "مسار بيئة Remotion المشتركة", "video", hint="اختياري — الافتراضي toolchains/remotion"),
+    SettingSpec("GOOGLE_FLOW_ENDPOINT", "رابط جسر Google Flow", "video", hint="اختياري — يُترك فارغاً لاستخدام وضع Asset-First عبر المتصفح"),
+    SettingSpec("CUSTOM_VIDEO_ENDPOINT", "Custom Video HTTP Endpoint", "video", hint="رابط POST مخصص لتوليد المقاطع"),
+    SettingSpec("CUSTOM_VIDEO_API_KEY", "Custom Video API Key", "video", is_secret=True, kind="password", hint="رمز Bearer اختياري للرابط المخصص"),
+)
+
 SETTING_GROUPS: dict[str, SettingGroup] = {
     "general": SettingGroup(
         id="general",
@@ -193,20 +239,33 @@ SETTING_GROUPS: dict[str, SettingGroup] = {
         ),
         link_keys=("meta_developers", "meta_graph_explorer", "meta_business"),
     ),
+    "video": SettingGroup(
+        id="video",
+        title="استوديو الفيديو والصوت",
+        subtitle="إعدادات مزودي Veo / Flow / Custom HTTP، نماذج TTS، ومسار Remotion المشترك",
+        specs=VIDEO_SETTING_SPECS,
+        guide_steps=(
+            "يعمل Local Footage وEdge TTS مباشرة دون مفاتيح خارجية.",
+            "لتفعيل Gemini Veo أو Gemini TTS أدخل GEMINI_API_KEY في تبويب «النماذج والمزودون».",
+            "للمزود المخصص أدخل رابط POST مع مفتاح اختياري أو استخدم مسار Remotion المشترك للتجميع.",
+        ),
+        link_keys=("gemini_key", "openai_keys"),
+    ),
 }
 
-VALID_TABS: tuple[str, ...] = ("general", "ai", "integrations", "google", "meta", "doctor")
+VALID_TABS: tuple[str, ...] = ("general", "ai", "integrations", "video", "google", "meta", "doctor")
 TAB_ALIASES: dict[str, str] = {"runtime": "ai"}
 ALL_SPECS: tuple[SettingSpec, ...] = (
     GENERAL_SETTING_SPECS
     + AI_SETTING_SPECS
     + INTEGRATION_SETTING_SPECS
+    + VIDEO_SETTING_SPECS
     + GOOGLE_SETTING_SPECS
     + META_SETTING_SPECS
 )
 SPEC_BY_KEY: dict[str, SettingSpec] = {s.key: s for s in ALL_SPECS}
 ALL_RUNTIME_SYNC_KEYS: tuple[str, ...] = tuple(
-    s.key for s in (GENERAL_SETTING_SPECS + AI_SETTING_SPECS + INTEGRATION_SETTING_SPECS)
+    s.key for s in (GENERAL_SETTING_SPECS + AI_SETTING_SPECS + INTEGRATION_SETTING_SPECS + VIDEO_SETTING_SPECS)
 )
 
 

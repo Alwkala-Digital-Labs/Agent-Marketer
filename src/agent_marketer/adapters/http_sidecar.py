@@ -57,6 +57,78 @@ class AsyncJobRequest(BaseModel):
     params: dict[str, Any] = Field(default_factory=dict)
 
 
+class VideoShotsRequest(BaseModel):
+    csv_file: str | None = None
+    csv_text: str | None = None
+    target: float | None = None
+    max_clip: float | None = None
+    handles: float = 1.0
+    wps: float = 2.5
+    bible: str | None = None
+
+
+class VideoPlanRequest(BaseModel):
+    plan_file: str
+
+
+class VideoProbeRequest(BaseModel):
+    media_file: str
+
+
+class VideoRenderRequest(BaseModel):
+    plan_file: str
+    output_file: str
+    lufs: float | None = None
+    dry_run: bool = False
+
+
+class RemotionInitRequest(BaseModel):
+    client: str
+    campaign: str
+    output_root: str | None = None
+    toolchain_root: str | None = None
+    brand: dict[str, Any] | None = None
+    assets: dict[str, Any] | None = None
+    timeline: dict[str, Any] | None = None
+
+
+class RemotionProjectRequest(BaseModel):
+    project_dir: str
+
+
+class RemotionConfigureRequest(BaseModel):
+    project_dir: str
+    brand: dict[str, Any] | None = None
+    assets: dict[str, Any] | None = None
+    timeline: dict[str, Any] | None = None
+
+
+class RemotionRenderRequest(BaseModel):
+    project_dir: str
+    output_file: str = "out/final.mp4"
+    composition_id: str = "BrandVideo"
+    concurrency: int | None = None
+    gl: str | None = None
+    frames_range: str | None = None
+    scale: float | None = None
+    dry_run: bool = True
+
+
+class RemotionStillsRequest(BaseModel):
+    project_dir: str
+    frames: list[int] = Field(default_factory=lambda: [0])
+    composition_id: str = "BrandVideo"
+    output_dir: str = "out/stills"
+    show_safe_zone: bool = False
+    dry_run: bool = True
+
+
+class RemotionCaptionsRequest(BaseModel):
+    words_file: str | None = None
+    words: list[dict[str, Any]] | None = None
+    output_file: str | None = None
+
+
 def create_sidecar_app(context: WorkspaceContext, *, api_token: str | None = None) -> FastAPI:
     """Builds a standalone, host-agnostic FastAPI sidecar bound to WorkspaceContext."""
     runtime = MarketingRuntime(context)
@@ -166,6 +238,157 @@ def create_sidecar_app(context: WorkspaceContext, *, api_token: str | None = Non
     async def safety_validate(req: SafetyValidateRequest) -> dict[str, Any]:
         return runtime.envelope(runtime.safety.validate_command(req.command))
 
+    @app.get("/v1/video/env", dependencies=[Depends(_verify_auth)])
+    async def video_env(with_hyperframes: bool = False, with_remotion: bool = False) -> dict[str, Any]:
+        return runtime.envelope(
+            await asyncio.to_thread(
+                runtime.video.check_env,
+                with_hyperframes=with_hyperframes,
+                with_remotion=with_remotion,
+            )
+        )
+
+    @app.post("/v1/video/remotion/init", dependencies=[Depends(_verify_auth)])
+    async def video_remotion_init(req: RemotionInitRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(
+                runtime.video.remotion_init_project,
+                req.client,
+                req.campaign,
+                output_root=req.output_root,
+                toolchain_root=req.toolchain_root,
+                brand=req.brand,
+                assets=req.assets,
+                timeline=req.timeline,
+            )
+        except (ValueError, FileNotFoundError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=424, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
+    @app.post("/v1/video/remotion/validate", dependencies=[Depends(_verify_auth)])
+    async def video_remotion_validate(req: RemotionProjectRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(runtime.video.remotion_validate_project, req.project_dir)
+        except (ValueError, FileNotFoundError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
+    @app.post("/v1/video/remotion/configure", dependencies=[Depends(_verify_auth)])
+    async def video_remotion_configure(req: RemotionConfigureRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(
+                runtime.video.remotion_configure_project,
+                req.project_dir,
+                brand=req.brand,
+                assets=req.assets,
+                timeline=req.timeline,
+            )
+        except (ValueError, FileNotFoundError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
+    @app.post("/v1/video/remotion/render", dependencies=[Depends(_verify_auth)])
+    async def video_remotion_render(req: RemotionRenderRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(
+                runtime.video.remotion_render_project,
+                req.project_dir,
+                output_file=req.output_file,
+                composition_id=req.composition_id,
+                concurrency=req.concurrency,
+                gl=req.gl,
+                frames_range=req.frames_range,
+                scale=req.scale,
+                dry_run=req.dry_run,
+            )
+        except (ValueError, FileNotFoundError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=424, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
+    @app.post("/v1/video/remotion/stills", dependencies=[Depends(_verify_auth)])
+    async def video_remotion_stills(req: RemotionStillsRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(
+                runtime.video.remotion_render_stills,
+                req.project_dir,
+                frames=req.frames,
+                composition_id=req.composition_id,
+                output_dir=req.output_dir,
+                show_safe_zone=req.show_safe_zone,
+                dry_run=req.dry_run,
+            )
+        except (ValueError, FileNotFoundError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=424, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
+    @app.post("/v1/video/remotion/captions", dependencies=[Depends(_verify_auth)])
+    async def video_remotion_captions(req: RemotionCaptionsRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(
+                runtime.video.build_remotion_captions,
+                req.words_file,
+                words=req.words,
+                output_file=req.output_file,
+            )
+        except (ValueError, FileNotFoundError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
+    @app.post("/v1/video/check-shots", dependencies=[Depends(_verify_auth)])
+    async def video_check_shots(req: VideoShotsRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(
+                runtime.video.validate_shots,
+                req.csv_file,
+                csv_text=req.csv_text,
+                target=req.target,
+                max_clip=req.max_clip,
+                handles=req.handles,
+                wps=req.wps,
+                bible=req.bible,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
+    @app.post("/v1/video/validate-plan", dependencies=[Depends(_verify_auth)])
+    async def video_validate_plan(req: VideoPlanRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(runtime.video.validate_plan, req.plan_file)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
+    @app.post("/v1/video/probe", dependencies=[Depends(_verify_auth)])
+    async def video_probe(req: VideoProbeRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(runtime.video.probe_media, req.media_file)
+        except RuntimeError as exc:
+            raise HTTPException(status_code=424, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
+    @app.post("/v1/video/render", dependencies=[Depends(_verify_auth)])
+    async def video_render(req: VideoRenderRequest) -> dict[str, Any]:
+        try:
+            res = await asyncio.to_thread(
+                runtime.video.render_plan,
+                req.plan_file,
+                req.output_file,
+                lufs=req.lufs,
+                dry_run=req.dry_run,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=424, detail=str(exc)) from exc
+        return runtime.envelope(res)
+
     @app.get("/v1/audit/tail", dependencies=[Depends(_verify_auth)])
     async def audit_tail(limit: int = 50) -> dict[str, Any]:
         if not 1 <= limit <= 500:
@@ -187,6 +410,16 @@ def create_sidecar_app(context: WorkspaceContext, *, api_token: str | None = Non
                 result = runtime.prospects.export_csv(**params)
             elif action == "reports.render_qahera_html":
                 result = runtime.reports.render_qahera_html(**params)
+            elif action == "video.validate_shots":
+                result = runtime.video.validate_shots(**params)
+            elif action == "video.validate_plan":
+                result = runtime.video.validate_plan(**params)
+            elif action == "video.render_plan":
+                result = runtime.video.render_plan(**params)
+            elif action == "video.remotion_validate":
+                result = runtime.video.remotion_validate_project(**params)
+            elif action == "video.remotion_render":
+                result = runtime.video.remotion_render_project(**params)
             else:
                 raise ValueError(f"Unsupported async job action: {action!r}")
             with lock:

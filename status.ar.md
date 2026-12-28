@@ -1,8 +1,8 @@
 # حالة التشغيل للمنظومة — Agent-Marketer
 
 > **النسخة الإنجليزية الرسمية:** [status.md](status.md)  
-> **تاريخ آخر تحديث:** 2026-12-13  
-> **الإصدار الحالي:** `v0.17.0`  
+> **تاريخ آخر تحديث:** 2026-12-28  
+> **الإصدار الحالي:** `v0.18.0`  
 > **الترخيص:** `AGPL-3.0` (مفتوح المصدر) + [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md)
 
 يلخص هذا الملف الحالة التشغيلية العامة لمكونات **Agent-Marketer** وبوابات التحقق المعتمدة. يتم استبعاد كافة بيانات العملاء، التقارير الخاصة، ومفاتيح المصادقة نهائياً من المستودع عبر `.gitignore`.
@@ -25,6 +25,7 @@
 | **محرك الذكاء الاصطناعي الموحّد** | `src/agent_marketer/ai/`، `MarketingRuntime.ai` | `IMPLEMENTED` | `tests/test_ai_engine.py`، `agent-marketer ai health` |
 | **محفظة `TokenVault` المشفرة وجسر OAuth** | `src/agent_marketer/integrations/`، `tools/oauth_bridge/` | `IMPLEMENTED` | `tests/test_meta_token_vault.py`، `tests/test_meta_client.py`، `tests/test_google_ads_client.py` |
 | **استوديو Google Ads CSV وخدمة الإعدادات** | `src/agent_marketer/modules/google_ads_builder.py`، `src/agent_marketer/core/settings_service.py` | `IMPLEMENTED` | `tests/test_google_ads_builder.py`، `tests/test_settings_service.py` |
+| **استوديو الفيديو وجسر `Remotion`** | `src/agent_marketer/modules/{video_studio,av_providers,audio_studio}.py`، `templates/remotion-brand-video-boilerplate/` | `IMPLEMENTED` | `tests/test_av_studio.py`، `tests/test_video_studio_integration.py` |
 | **التقارير التنفيذية (`QAHERA-PRINT-001`)** | `tools/google_ads/qahera_report_template.html`، `tools/doc-craft/` | `IMPLEMENTED` | HTML A4 ثنائي اللغة / DOCX / PPTX |
 | **حزمة مضيف Antigravity وبوابة الأمان** | `.agents/plugins/marketer/`، `tools/safety_gate.py` | `IMPLEMENTED` + `HOST-SPECIFIC` | `tests/test_safety_gate.py`، `tests/test_core.py` |
 | **مكتبة وقت التشغيل وSidecar** | `src/agent_marketer/`، `pyproject.toml`، أمر `agent-marketer` | `IMPLEMENTED` | `tests/test_runtime.py` |

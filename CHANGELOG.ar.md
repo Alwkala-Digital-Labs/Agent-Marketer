@@ -10,6 +10,22 @@
 
 ---
 
+## [0.18.0] - 2026-12-28
+
+### دمج استوديو الفيديو `Alwkala Video Studio` و`Remotion` (`VideoStudioService`)
+
+- **المهارات والأساسيات والنظافة البرمجية ([SKILL.md](.agents/skills/alwkala-video-studio/SKILL.md)، [skills.py](src/agent_marketer/core/skills.py)، [check_env.py](.agents/skills/alwkala-video-studio/scripts/check_env.py)، [studio.py](web/htmx/studio.py)، [.gitignore](.gitignore)):**
+  - إضافة مهارتَي `alwkala-video-studio` و`remotion-brand-video-studio` وتسجيل الأخيرة ضمن `SKILL_RUNTIME_CAPABILITIES` وإضافة `work/` إلى `.gitignore`.
+  - تفعيل `VideoStudioService.validate_plan()` مع عزل مساحة العمل، وإضافة مؤشر `ready_for_render` في `check_env.py` وتوحيد ترويسة `X-CSRF-Token` في `web/htmx/studio.py`.
+- **جسر `Remotion` المشترك ([video_studio.py](src/agent_marketer/modules/video_studio.py)، [runtime.py](src/agent_marketer/runtime.py)، [cli.py](src/agent_marketer/cli.py)، [http_sidecar.py](src/agent_marketer/adapters/http_sidecar.py)، [mcp_server.py](src/agent_marketer/adapters/mcp_server.py)):**
+  - إضافة `check_remotion()` و`remotion_init_project()` و`remotion_configure_project()` و`remotion_validate_project()` و`build_remotion_captions()` و`remotion_render_stills()` و`remotion_render_project()` المحكومة بالموافقة و`dry_run`، وربطها عبر CLI (`video remotion ...` و`video env --with-remotion`) وHTTP (`/v1/video/remotion/*`) وMCP (`video_remotion_*`) وأدوات `AIEngine`.
+- **مكتبة حركة الريلز والخطوط العربية (`templates/remotion-brand-video-boilerplate/`، `toolchains/remotion/`، `config/video_playbooks.yaml`):**
+  - إضافة مكتبة `src/motion/` وترقية `BrandVideo.tsx` و`Root.tsx` مع مناطق الأمان لإعلانات Meta Reels ومدقق ثابت في `validate_project.py`.
+- **مزودو الفيديو والصوت ومركز الإعدادات والواجهة ([av_providers.py](src/agent_marketer/modules/av_providers.py)، [audio_studio.py](src/agent_marketer/modules/audio_studio.py)، [settings_registry.py](src/agent_marketer/core/settings_registry.py)، [settings_service.py](src/agent_marketer/core/settings_service.py)، [settings.py](web/htmx/settings.py)، [video_studio.py](web/htmx/video_studio.py)، [overview.py](web/htmx/overview.py)):**
+  - إضافة `GeminiVeoProvider` و`CustomHttpVideoProvider` وأدوات `audio synthesize|master` وتبويب `video` في مركز الإعدادات وواجهة `/ui/partials/video-studio`، مع اختبارات [test_av_studio.py](tests/test_av_studio.py) و[test_video_studio_integration.py](tests/test_video_studio_integration.py).
+
+---
+
 ## [0.17.0] - 2026-12-13
 
 ### إعادة هيكلة إعدادات النظام (`إعدادات عامة` · `النماذج والمزودون` · `التكاملات`)

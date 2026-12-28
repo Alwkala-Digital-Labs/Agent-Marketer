@@ -1,0 +1,32 @@
+{
+  "tenant_id": "replace-with-client-slug",
+  "brand_name": "Sample Brand",
+  "locale": "ar-EG",
+  "voice": {"tone": "warm, clear, energetic", "dialect": "Egyptian Arabic"},
+  "palette": {
+    "primary": "#1E293B",
+    "secondary": "#F8FAFC",
+    "accent": "#F59E0B",
+    "text_on_primary": "#FFFFFF",
+    "text_on_secondary": "#0F172A"
+  },
+  "typography": {
+    "display_family": "BrandDisplay",
+    "body_family": "BrandBody",
+    "title_size_px": 96,
+    "kicker_size_px": 44,
+    "caption_size_px": 68,
+    "display_font": "assets/fonts/display.woff2",
+    "body_font": "assets/fonts/body.woff2",
+    "fallback": "Arial, sans-serif"
+  },
+  "logo": {"asset_id": "brand-logo", "clear_space_px": 24, "placement": "top-right"},
+  "product_rules": ["Use supplied real product and packaging visuals when available.", "Do not alter product marks or invent packaging details."],
+  "visual_guidance": {
+    "style": "reels_paid",
+    "avoid": [],
+    "title_top": 0.16,
+    "safe_area": {"top": 0.1406, "bottom": 0.35, "left": 0.0602, "right": 0.0602}
+  },
+  "canvas": {"width": 1080, "height": 1920, "fps": 30}
+}

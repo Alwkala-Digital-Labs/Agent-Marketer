@@ -158,7 +158,7 @@ def render_overview_partial(workspace: Path, page: int = 1, per_page: int = 4) -
         "<button class='qhr-quick-btn' onclick=\"activateTab('prospects')\">1. البحوث <span class='qhr-badge qhr-ok'>نشط</span></button>"
         "<button class='qhr-quick-btn' onclick=\"activateTab('seo')\">2. الاستراتيجية <span class='qhr-badge qhr-ok'>نشط</span></button>"
         "<button class='qhr-quick-btn' onclick=\"activateTab('system')\">3. الهوية <span class='qhr-badge qhr-warn'>مخطط</span></button>"
-        "<button class='qhr-quick-btn' onclick=\"activateTab('publishing')\">4. المحتوى <span class='qhr-badge qhr-warn'>جزئي</span></button>"
+        "<button class='qhr-quick-btn' onclick=\"activateTab('video-studio')\">4. المحتوى <span class='qhr-badge qhr-ok'>نشط</span></button>"
         "<button class='qhr-quick-btn' onclick=\"activateTab('publishing')\">5. النشر <span class='qhr-badge qhr-ok'>نشط</span></button>"
         "<button class='qhr-quick-btn' onclick=\"activateTab('campaigns')\">6. الحملات <span class='qhr-badge qhr-ok'>نشط</span></button>"
         "<button class='qhr-quick-btn' onclick=\"activateTab('reports')\">7. التقارير <span class='qhr-badge qhr-ok'>نشط</span></button>"

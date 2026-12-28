@@ -101,6 +101,25 @@ def run_doctor(context: WorkspaceContext, *, project_root: Path | None = None) -
 
     skills = SkillsRegistry(context).list_skills()
     db_exists = context.effective_db_path.is_file()
+    skill_slugs = [s["slug"] for s in skills]
+    ffmpeg_found = bool(shutil.which("ffmpeg") or _is_importable("imageio_ffmpeg"))
+    ffprobe_found = bool(shutil.which("ffprobe"))
+    if "alwkala-video-studio" in skill_slugs:
+        try:
+            from agent_marketer.core.safety import SafetyManager
+            from agent_marketer.modules.video_studio import VideoStudioService
+
+            env_utils = VideoStudioService(context, SafetyManager(context))._load_script("env_utils")
+            ffmpeg_found = bool(env_utils.resolve_tool("ffmpeg"))
+            ffprobe_found = bool(env_utils.resolve_tool("ffprobe"))
+        except Exception:
+            pass
+    video_studio_status = {
+        "skill_present": "alwkala-video-studio" in skill_slugs,
+        "ffmpeg_available": ffmpeg_found,
+        "ffprobe_available": ffprobe_found,
+        "node_available": bool(shutil.which("node")),
+    }
 
     recommendations: list[str] = []
     if not py_ok:
@@ -127,8 +146,9 @@ def run_doctor(context: WorkspaceContext, *, project_root: Path | None = None) -
         },
         "skills": {
             "count": len(skills),
-            "slugs": [s["slug"] for s in skills],
+            "slugs": skill_slugs,
         },
+        "video_studio": video_studio_status,
         "extras": extras_status,
         "missing_groups": missing_profiles,
         "env": {

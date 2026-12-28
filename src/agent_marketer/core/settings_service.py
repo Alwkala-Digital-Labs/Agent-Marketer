@@ -192,7 +192,7 @@ class SettingsService:
             vault.delete_setting("GOOGLE_ADS_OAUTH_ACCESS_TOKEN")
             vault.delete_setting("GOOGLE_ADS_OAUTH_EXPIRES_AT")
 
-        if group_id in ("general", "ai", "integrations"):
+        if group_id in ("general", "ai", "integrations", "video"):
             vault.sync_settings_to_env(ALL_RUNTIME_SYNC_KEYS)
         return saved
 

@@ -244,7 +244,7 @@ def test_sync_accessible_accounts_and_friendly_errors(tmp_path: Path, monkeypatc
     client = GoogleAdsClient(vault=vault)
 
     with (
-        patch.object(client, "list_accessible_customer_ids", return_value=["1234567890", "3948181042"]),
+        patch.object(client, "list_accessible_customer_ids", return_value=["1234567890", "9876543210"]),
         patch.object(
             client,
             "probe_account",
@@ -255,7 +255,7 @@ def test_sync_accessible_accounts_and_friendly_errors(tmp_path: Path, monkeypatc
 
     assert len(synced) == 2
     stored_ids = {r["account_id"] for r in vault.list_status(platform="google_ads")}
-    assert stored_ids == {"1234567890", "3948181042"}
+    assert stored_ids == {"1234567890", "9876543210"}
 
     # Ensure synced placeholder ("oauth-vault") falls through to real cached OAuth access token.
     from datetime import datetime, timedelta, timezone

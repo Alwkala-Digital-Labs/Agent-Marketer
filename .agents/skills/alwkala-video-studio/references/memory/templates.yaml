@@ -1,0 +1,51 @@
+# Alwkala Video Studio — YAML Templates (Rule 15)
+# <!-- last-verified: 2026-12-17 -->
+
+creative_brief:
+  project_title: ""
+  track: "commercial-ads | social-ugc | cinematic-story | educational-explainer | motion-3d | creative-editorial"
+  objective: ""
+  target_audience: ""
+  platform: ""
+  aspect_ratio: "9:16 | 16:9 | 1:1 | 4:5"
+  duration_sec: 30
+  ai_stack: []
+  assets_available: []
+  constraints: []
+
+continuity_bible:
+  subject_character: ""
+  product_specs: ""
+  environment: ""
+  color_palette: []
+  lighting_style: ""
+  screen_direction: "left-to-right | right-to-left | center"
+
+character_sheet:
+  character_id: "CHAR_01"
+  portrait_ref: ""
+  voice_profile: ""
+  personality_notes: ""
+  wardrobe_lock: ""
+
+project_state:
+  stage: "brief | design | produce | assemble | audit"
+  brief_path: ".tidyfactor/video-brief.yaml"
+  brand_path: "brand.yaml"
+  character_ids: []
+  cached_artifacts:
+    words_json: ""
+    faces_json: ""
+    matte_mp4: ""
+
+shot_list_item:
+  shot_id: "S01"
+  duration_sec: 4
+  function: "hook | inform | feature | emotion | cta"
+  shot_size: "MS"
+  camera_move: "Slow push-in"
+  action_arabic: ""
+  keyframe_prompt_en: ""
+  video_prompt_en: ""
+  audio_vo_sfx: ""
+  edit_note: ""

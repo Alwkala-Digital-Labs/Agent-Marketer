@@ -38,6 +38,7 @@ workspace: ./
 | **إعلانات ميتا والأداء** | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `data/reports/meta_ads/*.html, *.md` |
 | **إعلانات OpenAI / ChatGPT** | OpenAI Ads Manager + بيانات يقدّمها المستخدم أو يصدّرها | [openai-ads-performance](.agents/skills/openai-ads-performance/SKILL.md) | `data/reports/openai_ads/*.html, *.md, *.csv` |
 | **SEO التقني وصفحات الهبوط** | [tools/seo_landing_audit.py](tools/seo_landing_audit.py) + Search Console MCP | [tidyfactor-seo](.agents/skills/tidyfactor-seo/SKILL.md) | `JSON Preflight`, `Schema JSON-LD`, `Sitemap XML` |
+| **تصميم وإنتاج الفيديو بالذكاء الاصطناعي** | `agent-marketer video` + `VideoStudioService` | [alwkala-video-studio](.agents/skills/alwkala-video-studio/SKILL.md) | Storyboard, `shots.csv`, `plan.json`, `.mp4` / `.srt` |
 | **حوكمة الإضافة والأمان** | [.agents/plugins/marketer](.agents/plugins/marketer/plugin.json) + [tools/safety_gate.py](tools/safety_gate.py) | `auditor` · `guardian` · `operator` | التحقق الإلزامي (DoD) ومنع أوامر الهدم والأسرار |
 
 ---

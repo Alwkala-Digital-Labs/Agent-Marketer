@@ -1,0 +1,29 @@
+{
+  "name": "remotion-brand-video-project",
+  "private": true,
+  "version": "1.1.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts BrandVideo out/final.mp4",
+    "stills": "remotion still src/index.ts BrandVideo out/frame-0.png --frame=0",
+    "validate": "python scripts/validate_project.py .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.506",
+    "@remotion/cli": "4.0.506",
+    "@remotion/fonts": "4.0.506",
+    "@remotion/google-fonts": "4.0.506",
+    "@remotion/layout-utils": "4.0.506",
+    "@remotion/media": "4.0.506",
+    "@remotion/renderer": "4.0.506",
+    "@remotion/transitions": "4.0.506",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.506"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.8.3"
+  }
+}

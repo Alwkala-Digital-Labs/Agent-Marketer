@@ -9,14 +9,14 @@ from unittest.mock import MagicMock, patch
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from web.htmx.common import UI_CSRF_TOKEN
+from web.htmx_routes import create_htmx_router
 
 from agent_marketer.core.context import WorkspaceContext
-from agent_marketer.core.safety import SafetyManager, SafetyViolationError
+from agent_marketer.core.safety import SafetyManager
 from agent_marketer.integrations.meta_client import MetaGraphClient
 from agent_marketer.integrations.meta_token_vault import TokenVault
 from agent_marketer.modules.meta_publisher import MetaPublisherService
-from web.htmx.common import UI_CSRF_TOKEN
-from web.htmx_routes import create_htmx_router
 
 
 def _setup(tmp_path: Path) -> tuple[TokenVault, MetaGraphClient, MetaPublisherService]:
@@ -125,7 +125,7 @@ def test_ui_publishing_is_brand_agnostic_and_supports_schedule_rules(tmp_path: P
 
     html = tc.get("/ui/partials/publishing").text
     assert "499380086601001" not in html
-    assert "papagendo" not in html.lower()
+    assert "legacy-client-brand" not in html.lower()
     assert "999111" in html
     assert "قواعد التشغيل" in html
 

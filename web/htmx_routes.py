@@ -18,6 +18,8 @@ from web.htmx.publishing import register_publishing_routes
 from web.htmx.reports import register_report_routes
 from web.htmx.seo import register_seo_routes
 from web.htmx.settings import ALL_RUNTIME_SYNC_KEYS, register_system_routes
+from web.htmx.studio import register_studio_routes
+from web.htmx.video_studio import register_video_studio_routes
 
 
 def render_dashboard_page(workspace: Path) -> str:
@@ -75,6 +77,8 @@ def create_htmx_router(workspace: Path) -> APIRouter:
     register_report_routes(router, workspace)
     register_prospect_routes(router)
     register_seo_routes(router, workspace)
+    register_video_studio_routes(router, workspace)
+    register_studio_routes(router, workspace)
     register_system_routes(router, workspace)
 
     return router

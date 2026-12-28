@@ -38,6 +38,7 @@ Workspace routing guide for Agent-Marketer, an open-source operating framework/r
 | **Meta Ads & Performance** | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `data/reports/meta_ads/*.html, *.md` |
 | **OpenAI / ChatGPT Ads** | OpenAI Ads Manager + user-provided/exported data | [openai-ads-performance](.agents/skills/openai-ads-performance/SKILL.md) | `data/reports/openai_ads/*.html, *.md, *.csv` |
 | **Technical SEO & Landing Pages** | [tools/seo_landing_audit.py](tools/seo_landing_audit.py) + Search Console MCP | [tidyfactor-seo](.agents/skills/tidyfactor-seo/SKILL.md) | `JSON Preflight`, `Schema JSON-LD`, `Sitemap XML` |
+| **AI Video Design & Production** | `agent-marketer video` + `VideoStudioService` | [alwkala-video-studio](.agents/skills/alwkala-video-studio/SKILL.md) | Storyboard, `shots.csv`, `plan.json`, `.mp4` / `.srt` |
 | **Plugin & Safety Governance** | [.agents/plugins/marketer](.agents/plugins/marketer/plugin.json) + [tools/safety_gate.py](tools/safety_gate.py) | `auditor` · `guardian` · `operator` | Mandatory DoD checks & destructive/secret command blocks |
 
 ---

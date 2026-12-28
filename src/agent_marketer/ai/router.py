@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 import time
 from dataclasses import dataclass
-from typing import Any
 
 from agent_marketer.ai.providers import AIProvider, AIProviderError, GeminiProvider, LlamaCppProvider, OpenAIProvider
 from agent_marketer.ai.types import AIRequest, ProviderHealth, ProviderTurnResult

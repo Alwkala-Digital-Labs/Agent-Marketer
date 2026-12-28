@@ -7,10 +7,10 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-
-from agent_marketer.integrations.meta_token_vault import TokenVault
 from web.htmx.common import UI_CSRF_TOKEN
 from web.htmx_routes import create_htmx_router
+
+from agent_marketer.integrations.meta_token_vault import TokenVault
 
 
 def _build_client(tmp_path: Path) -> TestClient:

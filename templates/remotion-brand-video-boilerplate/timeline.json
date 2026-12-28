@@ -1,0 +1,23 @@
+{
+  "composition_id": "BrandVideo",
+  "duration_seconds": 6,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "duration_seconds": 6,
+      "duration_frames": 180,
+      "video": {"asset_id": "hero-footage", "trim_start_seconds": 0, "playback_rate": 1, "speed_ramp": [{"start_frame": 30, "end_frame": 42, "playback_rate": 2.2}, {"start_frame": 42, "end_frame": 54, "playback_rate": 0.75}], "fit": "cover", "grade": {"saturation": 1.08, "contrast": 1.04}, "motion": {"zoom_from": 1.0, "zoom_to": 1.08}},
+      "title": {"text": "عنوان الحملة", "eyebrow": "هوية العلامة", "start_frame": 0, "enter_frames": 12, "exit_frame": 168, "style": "brand-display", "emphasis": "العنوان", "position": "upper-middle"},
+      "overlays": [{"asset_id": "brand-logo", "start_frame": 0, "end_frame": 180, "x": 0.82, "y": 0.15, "width": 0.1, "enter": "fade-up"}, {"asset_id": "product-still", "start_frame": 36, "end_frame": 150, "x": 0.08, "y": 0.45, "width": 0.28, "enter": "pop"}, {"asset_id": "title-decoration", "start_frame": 0, "end_frame": 168, "x": 0.28, "y": 0.36, "width": 0.44, "enter": "wipe"}],
+      "transition_in": {"type": "cut", "duration_frames": 0},
+      "transition_out": {"type": "cut", "duration_frames": 0},
+      "audio_cues": [{"asset_id": "cut-sfx", "role": "sfx", "start_frame": 168, "duration_frames": 12, "gain": 0.42, "fade_in_frames": 1, "fade_out_frames": 8}]
+    }
+  ],
+  "audio": [
+    {"asset_id": "music-bed", "role": "music", "start_frame": 0, "duration_frames": 180, "gain": 0.24, "fade_in_frames": 8, "fade_out_frames": 18, "duck_under_voice": true}
+  ],
+  "voiceover": {"enabled": false, "language": "ar-EG", "script": "", "cues": [{"asset_id": "voiceover", "start_frame": 24, "duration_frames": 135, "gain": 1}]},
+  "captions": []
+}

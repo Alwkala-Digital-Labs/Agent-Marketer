@@ -10,6 +10,23 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ---
 
+## [0.18.0] - 2026-12-28
+
+### Alwkala Video Studio Integration (`alwkala-video-studio` · `remotion-brand-video-studio` · `VideoStudioService`)
+
+- **Foundation, Skills & Hygiene ([SKILL.md](.agents/skills/alwkala-video-studio/SKILL.md), [skills.py](src/agent_marketer/core/skills.py), [check_env.py](.agents/skills/alwkala-video-studio/scripts/check_env.py), [studio.py](web/htmx/studio.py), [.gitignore](.gitignore)):**
+  - Added `alwkala-video-studio` and `remotion-brand-video-studio` skills, registered `remotion-brand-video-studio` in `SKILL_RUNTIME_CAPABILITIES`, and added `work/` to `.gitignore`.
+  - Enabled `VideoStudioService.validate_plan()` with workspace containment, `ready_for_render` checks in `check_env.py`, and unified `X-CSRF-Token` headers in `web/htmx/studio.py`.
+- **Remotion Shared-Runtime Bridge ([video_studio.py](src/agent_marketer/modules/video_studio.py), [runtime.py](src/agent_marketer/runtime.py), [cli.py](src/agent_marketer/cli.py), [http_sidecar.py](src/agent_marketer/adapters/http_sidecar.py), [mcp_server.py](src/agent_marketer/adapters/mcp_server.py)):**
+  - Added `check_remotion()`, `remotion_init_project()`, `remotion_configure_project()`, `remotion_validate_project()`, `build_remotion_captions()`, `remotion_render_stills()`, and approval/dry-run-gated `remotion_render_project()` on `VideoStudioService`, wired across CLI (`video remotion {check,init,validate,configure,render,stills,captions}` + `video env --with-remotion`), HTTP (`/v1/video/remotion/*`), MCP (`video_remotion_*`), and `AIEngine` tools.
+- **Remotion Reels Motion & Arabic Typography (`templates/remotion-brand-video-boilerplate/`, `toolchains/remotion/`, `config/video_playbooks.yaml`):**
+  - Added reusable `src/motion/` library (`timing.ts`, `fonts.ts`, `Appear.tsx`, `WordReveal.tsx`, `FittedTitle.tsx`, `TikTokCaptions.tsx`, `SafeZoneGuide.tsx`), upgraded `BrandVideo.tsx` and `Root.tsx` with `TransitionSeries`, Meta Paid Reels safe zones, and added static motion/Arabic/safe-zone linting in `validate_project.py`.
+- **Video & Audio Providers + Settings Hub & UI ([av_providers.py](src/agent_marketer/modules/av_providers.py), [audio_studio.py](src/agent_marketer/modules/audio_studio.py), [settings_registry.py](src/agent_marketer/core/settings_registry.py), [settings_service.py](src/agent_marketer/core/settings_service.py), [settings.py](web/htmx/settings.py), [video_studio.py](web/htmx/video_studio.py), [overview.py](web/htmx/overview.py)):**
+  - Added `GeminiVeoProvider` (with no-silent-fallback guard), `CustomHttpVideoProvider`, `probe_audio_duration()`, `master_three_layer_audio()`, `VIDEO_SETTING_SPECS`, the `video` tab in Settings Hub, `/ui/partials/video-studio`, and `audio synthesize|master` CLI commands.
+  - Added unit and integration test suites in [test_av_studio.py](tests/test_av_studio.py) and [test_video_studio_integration.py](tests/test_video_studio_integration.py).
+
+---
+
 ## [0.17.0] - 2026-12-16
 
 ### Meta Ads Campaign Creation, Organic Publishing & Enhanced Automation

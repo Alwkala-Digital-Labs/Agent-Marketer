@@ -2,7 +2,7 @@
 
 > **Arabic Translation:** [ROADMAP.ar.md](ROADMAP.ar.md)  
 > **Product strategy:** [docs/product/product-roadmap.md](docs/product/product-roadmap.md)  
-> **Current release:** `v0.17.0`
+> **Current release:** `v0.18.0`
 
 This roadmap tracks delivery toward the **open-source operating framework for marketing agents**. The current product is a framework/runtime with multiple host interfaces; it is not yet a complete agent operating system. Milestones below close that gap without overstating shipped capability.
 
@@ -37,7 +37,13 @@ This roadmap tracks delivery toward the **open-source operating framework for ma
 - [ ] **Adapter contract tests:** prove MCP, CLI, and HTTP share behavior; standardize provenance, errors, pagination, and partial results.
 - [ ] **Compatibility matrix:** dated host/provider versions; distinguish tested support from documented setup.
 
-## Planned (`v0.18.0` — Governed Runs & Durable Audit)
+## Shipped (`v0.18.0` — Alwkala Video Studio & Remotion Brand Video Bridge)
+
+- [x] **AI Video Design & Production Skills:** `alwkala-video-studio` and `remotion-brand-video-studio` skills with Arabic Reels motion rules, playbooks (`config/video_playbooks.yaml`), and `templates/remotion-brand-video-boilerplate/` + `toolchains/remotion/`.
+- [x] **Video & Audio Runtime Services:** `VideoStudioService` (`src/agent_marketer/modules/video_studio.py`), `av_providers.py` (`GeminiVeoProvider`, `CustomHttpVideoProvider`), and `audio_studio.py` wired across CLI, HTTP Sidecar (`/v1/video/remotion/*`), MCP (`video_remotion_*`), and `AIEngine` tools.
+- [x] **Video Studio HTMX UI & Settings Tab:** `/ui/partials/video-studio` workspace, `VIDEO_SETTING_SPECS` and `video` tab in Settings Hub, and Track 4 overview link.
+
+## In progress (`v0.18.x` — Governed Runs & Durable Audit)
 
 - [ ] **Run lifecycle:** IDs, state transitions, timeout/cancellation, bounded retry, and idempotency where appropriate.
 - [ ] **Persistent redacted audit:** record host/actor, capability, effect, approval, source references, and outcome without secrets or raw client payloads.

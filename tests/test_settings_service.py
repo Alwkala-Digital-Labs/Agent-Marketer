@@ -18,7 +18,7 @@ from agent_marketer.core.settings_service import SettingsService
 def test_settings_registry_invariants() -> None:
     keys = [s.key for s in ALL_SPECS]
     assert len(keys) == len(set(keys)), "Duplicate setting keys detected"
-    assert set(SETTING_GROUPS.keys()) == {"general", "ai", "integrations", "google", "meta"}
+    assert set(SETTING_GROUPS.keys()) == {"general", "ai", "integrations", "video", "google", "meta"}
     assert normalize_tab("runtime") == "ai"
     assert normalize_tab("unknown_tab") == "general"
     assert "google-ads-editor" in GOOGLE_ADS_EDITOR_URL
@@ -59,3 +59,10 @@ def test_settings_service_validation_branding_and_integrations(monkeypatch, tmp_
     serper_card = next(i for i in snap.integrations if i["id"] == "serper")
     assert serper_card["ready"] is True
     assert serper_card["source"] == "vault"
+
+    # Video & Audio settings validation and secret masking
+    with pytest.raises(ValueError):
+        svc.save_category("video", {"DEFAULT_VIDEO_PROVIDER": "unknown_provider"})
+    assert svc.save_category("video", {"DEFAULT_VIDEO_PROVIDER": "gemini_veo", "CUSTOM_VIDEO_API_KEY": "vid-sec-7766"}) == 2
+    snap2 = svc.snapshot()
+    assert snap2.masked["CUSTOM_VIDEO_API_KEY"]["masked"] == "••••7766"

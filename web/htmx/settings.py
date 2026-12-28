@@ -280,6 +280,39 @@ def _render_meta_panel(snap: SettingsSnapshot) -> str:
     )
 
 
+def _render_video_panel(snap: SettingsSnapshot) -> str:
+    from agent_marketer.modules.av_providers import VideoProviderRouter, VoiceProviderRouter
+
+    group = SETTING_GROUPS["video"]
+    fields = "".join(_field_row_html(s, snap.masked.get(s.key, {}), "video") for s in group.specs)
+    video_cards = "".join(
+        "<div class='qhr-card' style='padding:10px 12px;'>"
+        f"<div class='qhr-toolbar' style='margin:0;'><strong>{bdi(p['name'])}</strong>"
+        f"<span class='qhr-badge {'qhr-ok' if p['available'] else 'qhr-muted'}'>{'جاهز' if p['available'] else 'يتطلب إعداد'}</span></div>"
+        f"<small style='color:var(--qhr-muted);font-size:11.5px;'>{esc(p.get('notes', ''))}</small></div>"
+        for p in VideoProviderRouter().list_providers()
+    )
+    voice_cards = "".join(
+        "<div class='qhr-card' style='padding:10px 12px;'>"
+        f"<div class='qhr-toolbar' style='margin:0;'><strong>{bdi(p['name'])}</strong>"
+        f"<span class='qhr-badge {'qhr-ok' if p['available'] else 'qhr-muted'}'>{'جاهز' if p['available'] else 'غير مهيأ'}</span></div>"
+        f"<small style='color:var(--qhr-muted);font-size:11.5px;'>{esc(p.get('notes', ''))}</small></div>"
+        for p in VoiceProviderRouter().list_providers()
+    )
+    return (
+        "<div class='qhr-card'>"
+        f"<div class='qhr-toolbar'><strong>{esc(group.title)}</strong>"
+        f"<div class='qhr-actions'>{_ext_links_html(group.link_keys)}</div></div>"
+        f"<p style='font-size:12.5px;color:var(--qhr-muted);margin-block:0 10px;'>{esc(group.subtitle)}</p>"
+        f"{_guide_strip_html(group)}"
+        f"<div class='qhr-settings-grid' style='margin-block-end:12px;'>{video_cards}{voice_cards}</div>"
+        "<form hx-post='/ui/actions/settings/video' hx-target='#workspace' hx-indicator='#global-spin'>"
+        f"<div class='qhr-settings-grid'>{fields}</div>"
+        "<div class='qhr-actions' style='margin-block-start:12px;'><button class='qhr-btn' type='submit' hx-disabled-elt='this'>حفظ</button></div>"
+        "</form></div>"
+    )
+
+
 def _render_active_panel(active_tab: str, snap: SettingsSnapshot) -> str:
     if active_tab == "general":
         return _render_general_panel(snap)
@@ -287,6 +320,8 @@ def _render_active_panel(active_tab: str, snap: SettingsSnapshot) -> str:
         return _render_ai_panel(snap)
     if active_tab == "integrations":
         return _render_integrations_panel(snap)
+    if active_tab == "video":
+        return _render_video_panel(snap)
     if active_tab == "meta":
         return _render_meta_panel(snap)
     if active_tab == "doctor":
@@ -307,6 +342,7 @@ def render_settings_partial(workspace: Path, tab: str = "general", notice: str =
     g_ready, g_total = snap.counts.get("google", (0, 7))
     m_ready, m_total = snap.counts.get("meta", (0, 4))
     ai_ready, ai_total = snap.counts.get("ai", (0, 7))
+    v_ready, v_total = snap.counts.get("video", (0, 10))
     int_ready = sum(1 for i in snap.integrations if i["ready"])
 
     kpis = (
@@ -328,6 +364,7 @@ def render_settings_partial(workspace: Path, tab: str = "general", notice: str =
         + _tab_btn("general", active_tab, "<span>إعدادات عامة</span>")
         + _tab_btn("ai", active_tab, f"<span>النماذج والمزودون</span><bdi dir='ltr'>({ai_ready}/{ai_total})</bdi>")
         + _tab_btn("integrations", active_tab, f"<span>التكاملات</span><bdi dir='ltr'>({int_ready}/4)</bdi>")
+        + _tab_btn("video", active_tab, f"<span>الفيديو والصوت</span><bdi dir='ltr'>({v_ready}/{v_total})</bdi>")
         + _tab_btn("google", active_tab, f"{platform_logo('google_ads', 15)}<bdi dir='ltr'>Google Ads</bdi>")
         + _tab_btn("meta", active_tab, f"{platform_logo('meta', 15)}<bdi dir='ltr'>Meta Ads</bdi>")
         + _tab_btn("doctor", active_tab, "<span>تشخيص البيئة</span>")
@@ -373,6 +410,10 @@ def register_system_routes(router: APIRouter, workspace: Path) -> None:
     @router.post("/actions/settings/integrations", response_class=HTMLResponse)
     async def action_save_integrations_settings(request: Request, x_csrf_token: str | None = Header(default=None)) -> HTMLResponse:
         return await _handle_save("integrations", request, x_csrf_token, "إعدادات التكاملات")
+
+    @router.post("/actions/settings/video", response_class=HTMLResponse)
+    async def action_save_video_settings(request: Request, x_csrf_token: str | None = Header(default=None)) -> HTMLResponse:
+        return await _handle_save("video", request, x_csrf_token, "إعدادات الفيديو والصوت")
 
     @router.post("/actions/settings/runtime", response_class=HTMLResponse)
     async def action_save_runtime_legacy(request: Request, x_csrf_token: str | None = Header(default=None)) -> HTMLResponse:

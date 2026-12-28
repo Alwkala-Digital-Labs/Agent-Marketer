@@ -96,7 +96,7 @@ def render_accounts_partial(
         vault = TokenVault(db_path=workspace / "meta_tokens.db")
         rows = vault.list_status(platform="meta")
         cache = vault.get_sweep_cache(date_preset, platform="meta")
-        default_biz = vault.get_setting("META_DEFAULT_BUSINESS_ID", "935602326507574")
+        default_biz = vault.get_setting("META_DEFAULT_BUSINESS_ID", "")
     except Exception as exc:
         return f"<div class='qhr-card'>تعذر قراءة الخزينة: {esc(exc)}</div>"
 

@@ -100,10 +100,11 @@ def test_htmx_ui_token_guard(monkeypatch) -> None:
 def test_google_ads_htmx_routes_zero_auto_fetch_and_csv_csrf(monkeypatch, tmp_path) -> None:
     monkeypatch.delenv("AGENT_MARKETER_UI_TOKEN", raising=False)
     monkeypatch.setenv("META_VAULT_KEY", "a" * 43 + "=")
-    from agent_marketer.integrations.meta_token_vault import TokenVault
     from fastapi import FastAPI
     from web.htmx.common import UI_CSRF_TOKEN
     from web.htmx_routes import create_htmx_router
+
+    from agent_marketer.integrations.meta_token_vault import TokenVault
 
     app = FastAPI()
     app.include_router(create_htmx_router(tmp_path))
@@ -149,7 +150,12 @@ def test_google_ads_htmx_routes_zero_auto_fetch_and_csv_csrf(monkeypatch, tmp_pa
     assert client.post("/ui/actions/google/builder/save", data={"draft_id": "d1", "section": "campaigns"}).status_code == 403
 
     from agent_marketer.ai import AIResponse
-    from agent_marketer.modules.google_ads_builder import AdGroupSpec, CampaignPlan, CampaignSpec, ResponsiveSearchAdSpec
+    from agent_marketer.modules.google_ads_builder import (
+        AdGroupSpec,
+        CampaignPlan,
+        CampaignSpec,
+        ResponsiveSearchAdSpec,
+    )
 
     fake_plan = CampaignPlan(
         title="AI Studio Plan",
@@ -250,10 +256,11 @@ def test_google_ads_htmx_routes_zero_auto_fetch_and_csv_csrf(monkeypatch, tmp_pa
 def test_settings_ui_csrf_and_no_secret_leak(monkeypatch, tmp_path) -> None:
     monkeypatch.delenv("AGENT_MARKETER_UI_TOKEN", raising=False)
     monkeypatch.setenv("TOKEN_ENCRYPTION_KEY", "b" * 43 + "=")
-    from agent_marketer.integrations.meta_token_vault import TokenVault
     from fastapi import FastAPI
     from web.htmx.common import UI_CSRF_TOKEN
     from web.htmx_routes import create_htmx_router
+
+    from agent_marketer.integrations.meta_token_vault import TokenVault
 
     app = FastAPI()
     app.include_router(create_htmx_router(tmp_path))
@@ -313,9 +320,10 @@ def test_google_oauth_flow_and_vault_persistence(monkeypatch, tmp_path) -> None:
     from unittest.mock import MagicMock
 
     monkeypatch.setenv("TOKEN_ENCRYPTION_KEY", "c" * 43 + "=")
+    from fastapi import FastAPI
+
     from agent_marketer.integrations.google_oauth_routes import create_google_oauth_router
     from agent_marketer.integrations.meta_token_vault import TokenVault
-    from fastapi import FastAPI
 
     vault = TokenVault(db_path=tmp_path / "meta_tokens.db")
     vault.set_setting("GOOGLE_ADS_CLIENT_ID", "g-cid-1", category="google_ads", is_secret=False)
@@ -356,11 +364,12 @@ def test_google_oauth_bridge_state_sync_and_white_label(monkeypatch, tmp_path) -
     import urllib.parse
 
     monkeypatch.setenv("TOKEN_ENCRYPTION_KEY", "d" * 43 + "=")
-    from agent_marketer.integrations.google_oauth_routes import create_google_oauth_router
-    from agent_marketer.integrations.meta_token_vault import TokenVault
     from fastapi import FastAPI
     from web.htmx.common import UI_CSRF_TOKEN
     from web.htmx_routes import create_htmx_router
+
+    from agent_marketer.integrations.google_oauth_routes import create_google_oauth_router
+    from agent_marketer.integrations.meta_token_vault import TokenVault
 
     vault = TokenVault(db_path=tmp_path / "meta_tokens.db")
     vault.set_setting("GOOGLE_ADS_CLIENT_ID", "g-cid-2", category="google_ads", is_secret=False)
@@ -385,7 +394,7 @@ def test_google_oauth_bridge_state_sync_and_white_label(monkeypatch, tmp_path) -
     assert "cb" in decoded_state
 
     assert client.post("/ui/actions/google/sync").status_code == 403
-    with patch("web.htmx.google_ads.GoogleAdsClient.sync_accessible_accounts", return_value=[{"account_id": "4576716294"}]):
+    with patch("web.htmx.google_ads.GoogleAdsClient.sync_accessible_accounts", return_value=[{"account_id": "1234567890"}]):
         sync_res = client.post("/ui/actions/google/sync", headers={"X-CSRF-Token": UI_CSRF_TOKEN})
         assert sync_res.status_code == 200
         assert "تمت مزامنة 1" in sync_res.text
@@ -395,8 +404,9 @@ def test_enriched_metrics_sorting_and_col_presets(monkeypatch, tmp_path) -> None
     monkeypatch.delenv("AGENT_MARKETER_UI_TOKEN", raising=False)
     monkeypatch.setenv("TOKEN_ENCRYPTION_KEY", "e" * 43 + "=")
     from fastapi import FastAPI
-    from agent_marketer.integrations.meta_token_vault import TokenVault
     from web.htmx_routes import create_htmx_router
+
+    from agent_marketer.integrations.meta_token_vault import TokenVault
 
     vault = TokenVault(db_path=tmp_path / "meta_tokens.db")
     vault.store_token("act_1", "tok-1", provider_type="user_token", client_slug="Alpha Store", platform="meta")
@@ -453,15 +463,16 @@ def test_clean_settings_tabs_branding_and_editor_links(monkeypatch, tmp_path) ->
     monkeypatch.delenv("AGENT_MARKETER_UI_TOKEN", raising=False)
     monkeypatch.setenv("TOKEN_ENCRYPTION_KEY", "g" * 43 + "=")
     from fastapi import FastAPI
-    from agent_marketer.core.settings_registry import GOOGLE_ADS_EDITOR_URL
     from web.htmx.common import UI_CSRF_TOKEN
     from web.htmx_routes import create_htmx_router, render_dashboard_page
+
+    from agent_marketer.core.settings_registry import GOOGLE_ADS_EDITOR_URL
 
     app = FastAPI()
     app.include_router(create_htmx_router(tmp_path))
     client = TestClient(app)
 
-    for tab in ("general", "ai", "integrations", "google", "meta", "doctor", "runtime"):
+    for tab in ("general", "ai", "integrations", "video", "google", "meta", "doctor", "runtime"):
         r = client.get(f"/ui/partials/system?tab={tab}")
         assert r.status_code == 200, f"Failed settings tab={tab}"
 
@@ -499,17 +510,18 @@ def test_meta_telemetry_strip_abo_adsets_and_probe_fallback(monkeypatch, tmp_pat
     monkeypatch.delenv("AGENT_MARKETER_UI_TOKEN", raising=False)
     monkeypatch.setenv("TOKEN_ENCRYPTION_KEY", "h" * 43 + "=")
     from fastapi import FastAPI
-    from agent_marketer.integrations.meta_token_vault import TokenVault
     from web.htmx_routes import create_htmx_router
 
+    from agent_marketer.integrations.meta_token_vault import TokenVault
+
     vault = TokenVault(db_path=tmp_path / "meta_tokens.db")
-    vault.store_token("act_1693", "tok-1", provider_type="user_token", client_slug="PapaGendo_Fawry", platform="meta")
+    vault.store_token("act_1693", "tok-1", provider_type="user_token", client_slug="Demo_Client", platform="meta")
     vault.save_sweep_cache(
         "last_7d",
         [
             {
                 "account_id": "act_1693",
-                "name": "PapaGendo_Fawry",
+                "name": "Demo_Client",
                 "currency": "EGP",
                 "balance": 2113.4,
                 "funding_display": "Available funds (2,113.40 EGP)",
@@ -589,7 +601,7 @@ def test_meta_telemetry_strip_abo_adsets_and_probe_fallback(monkeypatch, tmp_pat
 
     # Account probe telemetry card
     probe_payload = {
-        "name": "PapaGendo_Fawry",
+        "name": "Demo_Client",
         "currency": "EGP",
         "account_status_label": "نشط",
         "account_status_tone": "ok",

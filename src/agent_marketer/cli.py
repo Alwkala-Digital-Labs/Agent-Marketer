@@ -205,6 +205,94 @@ def main(argv: list[str] | None = None) -> int:
     ai_sub = ai_p.add_subparsers(dest="action", required=True)
     ai_sub.add_parser("health", help="Show configured AI providers and circuit-breaker state")
 
+    # video
+    video_p = sub.add_parser("video", help="Alwkala Video Studio preflight, shot-list, and edit-plan tools")
+    video_sub = video_p.add_subparsers(dest="action", required=True)
+    venv_p = video_sub.add_parser("env", help="Check ffmpeg, ffprobe, Node.js, Remotion, HyperFrames, and bundled fonts")
+    venv_p.add_argument("--with-hyperframes", action="store_true", help="Also check HyperFrames availability via npx")
+    venv_p.add_argument("--with-remotion", action="store_true", help="Also check shared Remotion runtime and versions")
+    vshots_p = video_sub.add_parser("check-shots", help="Validate a workspace shot-list CSV")
+    vshots_p.add_argument("csv_file", help="Workspace-relative or workspace-contained shot-list CSV")
+    vshots_p.add_argument("--target", type=float, default=None, help="Target total video duration (seconds)")
+    vshots_p.add_argument("--max-clip", type=float, default=None, help="Maximum generated clip length (seconds)")
+    vshots_p.add_argument("--handles", type=float, default=1.0, help="Trimming handles in seconds")
+    vshots_p.add_argument("--wps", type=float, default=2.5, help="Maximum voice-over words per second")
+    vshots_p.add_argument("--bible", default=None, help="Optional continuity bible markdown file")
+    vplan_p = video_sub.add_parser("validate-plan", help="Validate a workspace video edit plan (JSON/YAML)")
+    vplan_p.add_argument("plan_file", help="Workspace-relative or workspace-contained plan file")
+    vprobe_p = video_sub.add_parser("probe", help="Probe a workspace media file with ffprobe")
+    vprobe_p.add_argument("media_file", help="Workspace-relative or workspace-contained media file")
+    vrender_p = video_sub.add_parser("render", help="Validate and render a workspace video edit plan into an .mp4")
+    vrender_p.add_argument("plan_file", help="Workspace-relative or workspace-contained plan file")
+    vrender_p.add_argument("-o", "--out", required=True, help="Output .mp4 path inside workspace")
+    vrender_p.add_argument("--lufs", type=float, default=None, help="Optional target loudness (LUFS)")
+    vrender_p.add_argument("--dry-run", action="store_true", help="Validate plan without invoking ffmpeg")
+    vsf_p = video_sub.add_parser("styleframes", help="Gate 2: Render 4 Styleframes for visual approval")
+    vsf_p.add_argument("--project-dir", required=True, help="Project directory containing project.json")
+    vrm_p = video_sub.add_parser("render-motion", help="Gate 4: Render Alpha Motion Graphics + 3-layer audio")
+    vrm_p.add_argument("--project-dir", required=True, help="Project directory containing project.json")
+    vrm_p.add_argument("-o", "--out", required=True, help="Output .mp4 path")
+    vrem_p = video_sub.add_parser("remotion", help="Manage multi-tenant Remotion projects using the shared runtime")
+    vrem_sub = vrem_p.add_subparsers(dest="remotion_action", required=True)
+    vrem_check = vrem_sub.add_parser("check", help="Check shared Remotion runtime readiness and pinned versions")
+    vrem_check.add_argument("--toolchain-root", default=None, help="Optional override for shared Remotion toolchain path")
+    vrem_init = vrem_sub.add_parser("init", help="Scaffold a tenant-isolated Remotion project")
+    vrem_init.add_argument("--client", required=True, help="Client slug")
+    vrem_init.add_argument("--campaign", required=True, help="Campaign slug")
+    vrem_init.add_argument("--output-root", default=None, help="Optional workspace-relative output root")
+    vrem_init.add_argument("--toolchain-root", default=None, help="Optional override for shared Remotion toolchain path")
+    vrem_val = vrem_sub.add_parser("validate", help="Validate a Remotion project directory")
+    vrem_val.add_argument("project_dir", help="Workspace-relative or workspace-contained Remotion project directory")
+    vrem_cfg = vrem_sub.add_parser("configure", help="Merge brand/assets/timeline JSON files into a Remotion project")
+    vrem_cfg.add_argument("project_dir", help="Workspace-relative or workspace-contained Remotion project directory")
+    vrem_cfg.add_argument("--brand-json", default=None, help="Path to brand JSON patch file")
+    vrem_cfg.add_argument("--assets-json", default=None, help="Path to assets JSON file")
+    vrem_cfg.add_argument("--timeline-json", default=None, help="Path to timeline JSON patch file")
+    vrem_ren = vrem_sub.add_parser("render", help="Validate and render a Remotion project into an .mp4")
+    vrem_ren.add_argument("project_dir", help="Workspace-relative or workspace-contained Remotion project directory")
+    vrem_ren.add_argument("-o", "--out", default="out/final.mp4", help="Output .mp4 path relative to project or inside workspace")
+    vrem_ren.add_argument("--composition", default="BrandVideo", help="Composition ID (default: BrandVideo)")
+    vrem_ren.add_argument("--concurrency", type=int, default=None, help="Remotion render concurrency (auto-tuned if omitted)")
+    vrem_ren.add_argument("--gl", default=None, help="Optional GL renderer backend (e.g. angle, swangle)")
+    vrem_ren.add_argument("--frames", dest="frames_range", default=None, help="Optional frame range (e.g. 0-60) for pilot previews")
+    vrem_ren.add_argument("--scale", type=float, default=None, help="Optional scale factor (e.g. 0.5 for fast preview)")
+    vrem_ren.add_argument("--dry-run", action="store_true", help="Validate and preview render command without rendering")
+    vrem_stills = vrem_sub.add_parser("stills", help="Render individual QA still frames via `remotion still`")
+    vrem_stills.add_argument("project_dir", help="Workspace-relative or workspace-contained Remotion project directory")
+    vrem_stills.add_argument("--frames", default="0", help="Comma-separated frame numbers (e.g. 0,15,45)")
+    vrem_stills.add_argument("--composition", default="BrandVideo", help="Composition ID")
+    vrem_stills.add_argument("--out-dir", default="out/stills", help="Output directory for PNG stills")
+    vrem_stills.add_argument("--show-safe-zone", action="store_true", help="Overlay Meta Reels safe-zone guide")
+    vrem_stills.add_argument("--dry-run", action="store_true", help="Preview still commands without executing")
+    vrem_cap = vrem_sub.add_parser("captions", help="Convert transcribe words JSON into Remotion Caption[] JSON")
+    vrem_cap.add_argument("words_file", help="Workspace-contained words.json from video_engine transcribe")
+    vrem_cap.add_argument("-o", "--out", default=None, help="Optional output captions JSON path inside workspace")
+
+    # audio
+    audio_p = sub.add_parser("audio", help="Native Audio & Voice-Over Studio (multi-provider VO, SFX & LUFS)")
+    audio_sub = audio_p.add_subparsers(dest="action", required=True)
+    audio_sub.add_parser("providers", help="List available Voice and Video providers")
+    ap_sfx = audio_sub.add_parser("sfx", help="Synthesize a broadcast SFX asset (whoosh, pop, ding, riser)")
+    ap_sfx.add_argument("--kind", required=True, choices=("whoosh", "pop", "ding", "riser"))
+    ap_sfx.add_argument("-o", "--out", required=True, help="Output .wav path")
+    ap_vo = audio_sub.add_parser("synthesize", help="Synthesize mastered voiceover audio")
+    ap_vo.add_argument("--text", required=True, help="Voiceover script text")
+    ap_vo.add_argument("-o", "--out", required=True, help="Output .wav path inside workspace")
+    ap_vo.add_argument("--dialect", default="ar-EG")
+    ap_vo.add_argument("--provider", default="auto")
+    ap_vo.add_argument("--voice", default="")
+    ap_vo.add_argument("--persona", default="Puck")
+    ap_vo.add_argument("--delivery", default="reels")
+    ap_vo.add_argument("--mastering", default="broadcast", choices=("broadcast", "punchy", "raw"))
+    ap_vo.add_argument("--rate", default="+0%")
+    ap_vo.add_argument("--pitch", default="+0Hz")
+    ap_mix = audio_sub.add_parser("master", help="Mix VO + ducked BGM + optional SFX into master audio")
+    ap_mix.add_argument("--vo", required=True, help="Voiceover WAV/MP3 path inside workspace")
+    ap_mix.add_argument("-o", "--out", required=True, help="Output master .wav path inside workspace")
+    ap_mix.add_argument("--duration", type=float, default=None, help="Duration seconds (auto-measured if omitted)")
+    ap_mix.add_argument("--bgm", default=None, help="Optional background music track inside workspace")
+    ap_mix.add_argument("--lufs", type=float, default=-14.0, help="Target integrated loudness (LUFS)")
+
     args = parser.parse_args(argv)
     runtime = MarketingRuntime(_ctx_from_args(args))
     fmt = args.output_format
@@ -224,6 +312,7 @@ def main(argv: list[str] | None = None) -> int:
                     "Conversion Landing Page Architecture (landing-page-architect)",
                     "B2B Prospecting Pipeline & CRM Export (prospect-pipeline, prospect-list-builder)",
                     "QAHERA-PRINT-001 Bilingual A4 Executive Reports (tidyfactor-marketing)",
+                    "AI Video Design, Storyboard, Shot-List & FFmpeg Assembly (alwkala-video-studio)",
                     "Embeddable Runtime SDK, HTTP/OpenAPI Sidecar & MCP Server",
                 ],
                 "doctor": runtime.doctor(project_root=root),
@@ -434,8 +523,161 @@ def main(argv: list[str] | None = None) -> int:
                 _emit_output(runtime, {"providers": [asdict(h) for h in runtime.ai.router.health()]}, fmt=fmt)
             return 0
 
+        if args.group == "video":
+            if args.action == "env":
+                _emit_output(
+                    runtime,
+                    runtime.video.check_env(
+                        with_hyperframes=bool(args.with_hyperframes),
+                        with_remotion=bool(args.with_remotion),
+                    ),
+                    fmt=fmt,
+                )
+            elif args.action == "check-shots":
+                _emit_output(
+                    runtime,
+                    runtime.video.validate_shots(
+                        args.csv_file,
+                        target=args.target,
+                        max_clip=args.max_clip,
+                        handles=args.handles,
+                        wps=args.wps,
+                        bible=args.bible,
+                    ),
+                    fmt=fmt,
+                )
+            elif args.action == "validate-plan":
+                _emit_output(runtime, runtime.video.validate_plan(args.plan_file), fmt=fmt)
+            elif args.action == "probe":
+                _emit_output(runtime, runtime.video.probe_media(args.media_file), fmt=fmt)
+            elif args.action == "render":
+                _emit_output(
+                    runtime,
+                    runtime.video.render_plan(
+                        args.plan_file,
+                        args.out,
+                        lufs=args.lufs,
+                        dry_run=bool(args.dry_run),
+                    ),
+                    fmt=fmt,
+                )
+            elif args.action == "styleframes":
+                pdir = runtime.safety.validate_workspace_path(args.project_dir)
+                _emit_output(runtime, runtime.video.render_styleframes(pdir), fmt=fmt)
+            elif args.action == "render-motion":
+                pdir = runtime.safety.validate_workspace_path(args.project_dir)
+                outp = runtime.safety.validate_workspace_path(args.out)
+                _emit_output(runtime, runtime.video.render_motion_video(pdir, outp), fmt=fmt)
+            elif args.action == "remotion":
+                if args.remotion_action == "check":
+                    _emit_output(runtime, runtime.video.check_remotion(args.toolchain_root), fmt=fmt)
+                elif args.remotion_action == "init":
+                    _emit_output(
+                        runtime,
+                        runtime.video.remotion_init_project(
+                            args.client,
+                            args.campaign,
+                            output_root=args.output_root,
+                            toolchain_root=args.toolchain_root,
+                        ),
+                        fmt=fmt,
+                    )
+                elif args.remotion_action == "validate":
+                    _emit_output(runtime, runtime.video.remotion_validate_project(args.project_dir), fmt=fmt)
+                elif args.remotion_action == "configure":
+                    b_patch = json.loads(Path(args.brand_json).read_text(encoding="utf-8")) if args.brand_json else None
+                    a_patch = json.loads(Path(args.assets_json).read_text(encoding="utf-8")) if args.assets_json else None
+                    t_patch = json.loads(Path(args.timeline_json).read_text(encoding="utf-8")) if args.timeline_json else None
+                    _emit_output(
+                        runtime,
+                        runtime.video.remotion_configure_project(
+                            args.project_dir,
+                            brand=b_patch,
+                            assets=a_patch,
+                            timeline=t_patch,
+                        ),
+                        fmt=fmt,
+                    )
+                elif args.remotion_action == "render":
+                    _emit_output(
+                        runtime,
+                        runtime.video.remotion_render_project(
+                            args.project_dir,
+                            output_file=args.out,
+                            composition_id=args.composition,
+                            concurrency=args.concurrency,
+                            gl=args.gl,
+                            frames_range=args.frames_range,
+                            scale=args.scale,
+                            dry_run=bool(args.dry_run),
+                        ),
+                        fmt=fmt,
+                    )
+                elif args.remotion_action == "stills":
+                    frame_list = [int(x.strip()) for x in str(args.frames).split(",") if x.strip()]
+                    _emit_output(
+                        runtime,
+                        runtime.video.remotion_render_stills(
+                            args.project_dir,
+                            frames=frame_list,
+                            composition_id=args.composition,
+                            output_dir=args.out_dir,
+                            show_safe_zone=bool(args.show_safe_zone),
+                            dry_run=bool(args.dry_run),
+                        ),
+                        fmt=fmt,
+                    )
+                elif args.remotion_action == "captions":
+                    _emit_output(
+                        runtime,
+                        runtime.video.build_remotion_captions(args.words_file, output_file=args.out),
+                        fmt=fmt,
+                    )
+            return 0
+
+        if args.group == "audio":
+            from agent_marketer.modules.av_providers import VideoProviderRouter, VoiceProviderRouter
+
+            if args.action == "providers":
+                _emit_output(
+                    runtime,
+                    {"voice_providers": VoiceProviderRouter().list_providers(), "video_providers": VideoProviderRouter().list_providers()},
+                    fmt=fmt,
+                )
+            elif args.action == "sfx":
+                outp = runtime.safety.validate_workspace_path(args.out)
+                _emit_output(runtime, {"sfx_path": str(runtime.audio.synthesize_sfx(args.kind, outp))}, fmt=fmt)
+            elif args.action == "synthesize":
+                outp = runtime.safety.validate_workspace_path(args.out)
+                res = runtime.audio.synthesize_vo(
+                    args.text,
+                    outp,
+                    dialect=args.dialect,
+                    voice=args.voice,
+                    provider=args.provider,
+                    mastering=args.mastering,
+                    rate=args.rate,
+                    pitch=args.pitch,
+                    persona=args.persona,
+                    delivery_style=args.delivery,
+                )
+                _emit_output(runtime, res, fmt=fmt)
+            elif args.action == "master":
+                vo_p = runtime.safety.validate_workspace_path(args.vo)
+                outp = runtime.safety.validate_workspace_path(args.out)
+                bgm_p = runtime.safety.validate_workspace_path(args.bgm) if args.bgm else None
+                res = runtime.audio.master_three_layer_audio(
+                    vo_wav=vo_p,
+                    out_audio=outp,
+                    duration_sec=args.duration,
+                    bgm_path=bgm_p,
+                    target_lufs=args.lufs,
+                )
+                _emit_output(runtime, res, fmt=fmt)
+            return 0
+
         return 1
-    except (ValueError, FileNotFoundError, PermissionError, subprocess.CalledProcessError) as exc:
+    except (ValueError, FileNotFoundError, PermissionError, RuntimeError, subprocess.CalledProcessError) as exc:
         _emit_output(
             runtime,
             None,

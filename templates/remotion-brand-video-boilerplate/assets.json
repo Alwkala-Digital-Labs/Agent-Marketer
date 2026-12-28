@@ -1,0 +1,13 @@
+{
+  "assets": [
+    {"id": "hero-footage", "kind": "video", "path": "assets/video/hero.mp4", "source": "replace with supplied/project source", "license": "confirm client usage rights", "duration_seconds": null, "required": true, "notes": "Primary real-footage background; replace sample path."},
+    {"id": "brand-logo", "kind": "image", "path": "assets/brand/logo.png", "source": "client supplied", "license": "client brand asset", "duration_seconds": null, "required": true, "notes": "Transparent logo preferred."},
+    {"id": "product-still", "kind": "image", "path": "assets/images/product.jpg", "source": "replace with supplied/project source", "license": "confirm client usage rights", "duration_seconds": null, "required": true, "notes": "Product cutout or still used as a foreground overlay."},
+    {"id": "title-decoration", "kind": "graphic", "path": "assets/graphics/title-decoration.png", "source": "client supplied or project-made", "license": "client asset or record creation source", "duration_seconds": null, "required": true, "notes": "Optional transparent motion overlay."},
+    {"id": "music-bed", "kind": "music", "path": "assets/audio/music.mp3", "source": "replace with approved source", "license": "record license/permission and attribution", "duration_seconds": null, "required": true, "notes": "Bed mixed under VO; replace sample path."},
+    {"id": "cut-sfx", "kind": "sfx", "path": "assets/audio/cut.wav", "source": "replace with approved source", "license": "record license/permission", "duration_seconds": null, "required": true, "notes": "Short transition accent; replace sample path."},
+    {"id": "voiceover", "kind": "voice", "path": "assets/audio/voiceover.wav", "source": "user supplied or authorized voice generation", "license": "record performer permission or generation terms", "duration_seconds": null, "required": false, "notes": "Optional final-language narration."},
+    {"id": "display-font", "kind": "font", "path": "assets/fonts/display.woff2", "source": "client supplied or licensed font", "license": "record font license", "duration_seconds": null, "required": true, "notes": "Brand display typeface."},
+    {"id": "body-font", "kind": "font", "path": "assets/fonts/body.woff2", "source": "client supplied or licensed font", "license": "record font license", "duration_seconds": null, "required": true, "notes": "Brand body typeface."}
+  ]
+}
