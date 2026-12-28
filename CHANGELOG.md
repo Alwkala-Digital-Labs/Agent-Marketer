@@ -8,6 +8,25 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ## [Unreleased]
 
+### Added — Phase 1: Contracts & Declarative Pipelines
+
+- **Schemas package** (`src/agent_marketer/schemas/`): capability
+  manifest, pipeline, run, checkpoint, and artifact contracts, with
+  budget and provider-decision fields from day one and JSON Schema
+  export.
+- **Declarative pipelines** (`pipeline_defs/`): three `local_free`
+  pipelines (SEO preflight, B2B prospecting, executive dossier).
+  A contract test binds every handler to a real `MarketingRuntime`
+  callable; a manifest naming a non-existent handler fails CI.
+- **Multi-host entry files** (`CLAUDE.md`, `CODEX.md`, `CURSOR.md`,
+  `COPILOT.md`, `.windsurfrules`): thin pointers to `AGENTS.md` as
+  the single source of truth.
+- **Prompt gallery** (`PROMPT_GALLERY.md` / `.ar.md`): copy-ready
+  prompts tied to tested pipelines, planned ones labeled as planned.
+- **Roadmap & project document:** updated `ROADMAP.md` / `.ar.md`
+  (phases with exit gates, `v1.0.0` by criteria) and new
+  `PROJECT.md`.
+
 ---
 
 ## [0.18.1] - 2026-12-28
