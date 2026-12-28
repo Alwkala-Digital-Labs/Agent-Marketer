@@ -1,9 +1,9 @@
 # Default code owners
-* @alwkala
+* @Alwkala-Digital-Labs/maintainers
 
 # Security, Governance & CI
-/.github/ @alwkala
-/SECURITY.md @alwkala
-/LICENSE @alwkala
-/COMMERCIAL_LICENSE.md @alwkala
-/GEMINI.md @alwkala
+/.github/ @Alwkala-Digital-Labs/maintainers
+/SECURITY.md @Alwkala-Digital-Labs/maintainers
+/LICENSE @Alwkala-Digital-Labs/maintainers
+/COMMERCIAL_LICENSE.md @Alwkala-Digital-Labs/maintainers
+/GEMINI.md @Alwkala-Digital-Labs/maintainers
