@@ -13,6 +13,10 @@
 - **من الأدوات المتفرقة إلى مسارات عمل مترابطة.**
 - **من مخرجات الذكاء الاصطناعي العامة إلى التنفيذ المدعوم بالأدلة.**
 
+**ابدأ من هنا:** [التثبيت في 5 دقائق](getting-started/installation.md) ·
+[مشروعك الأول — بدون مفاتيح API](getting-started/first-project.md) ·
+[ما الذي يعمل فعليًا اليوم](product/capabilities.md)
+
 <div class="qhr-pillar-grid">
   <a class="qhr-pillar-card" href="marketing-intelligence/market-research/">
     <span class="qhr-pillar-title">استخبارات السوق</span>

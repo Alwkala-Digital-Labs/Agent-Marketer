@@ -158,7 +158,30 @@ Agent-Marketer/
 
 ## Quickstart & Technical Setup
 
-### 1. Environment Preparation
+### 0. First success (light install, no API keys)
+
+Clone, install only the core + web extra, and open the local dashboard.
+No ad-platform credentials are needed for this step:
+
+```bash
+git clone https://github.com/Alwkala-Digital-Labs/Agent-Marketer.git
+cd Agent-Marketer
+python -m venv .venv
+# Windows (PowerShell): .venv\Scripts\Activate.ps1
+# Linux / macOS:        source .venv/bin/activate
+pip install -e ".[web]"
+cp .env.example .env
+uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Open `http://127.0.0.1:8000/ui`, then follow the
+[First Project walkthrough](docs/getting-started/first-project.md)
+(synthetic data, about 10 minutes). Add the `crawl`, `browser`,
+`reports`, and `mcp` extras — or `pip install -e ".[all]"` — only when
+a module needs them. See [Installation](docs/getting-started/installation.md)
+for the light/full/developer paths.
+
+### 1. Full environment preparation (all tools)
 ```powershell
 git clone https://github.com/Alwkala-Digital-Labs/Agent-Marketer.git
 cd Agent-Marketer

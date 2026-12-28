@@ -13,6 +13,10 @@
 - **From disconnected tools to coordinated workflows.**
 - **From generic AI outputs to evidence-backed execution.**
 
+**Start here:** [Install in 5 minutes](getting-started/installation.md) ·
+[First project — no API keys](getting-started/first-project.md) ·
+[What works today](product/capabilities.md)
+
 <div class="qhr-pillar-grid">
   <a class="qhr-pillar-card" href="marketing-intelligence/market-research/">
     <span class="qhr-pillar-title">Marketing Intelligence</span>

@@ -9,7 +9,8 @@ git clone https://github.com/Alwkala-Digital-Labs/Agent-Marketer.git
 cd Agent-Marketer
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate | Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -e ".[all,dev]"
+pip install -r requirements-docs.txt
 cp .env.example .env
 ```
 
@@ -22,7 +23,16 @@ cp .env.example .env
 3. **Relative Paths & Reporting Standards:**
    - Keep all links inside Markdown files relative to the repository root (never `file:///` links).
    - Follow [`GEMINI.md`](GEMINI.md) and synchronize `VERSION`, [`CHANGELOG.md`](CHANGELOG.md), [`ROADMAP.md`](ROADMAP.md), and [`status.md`](status.md) for meaningful releases.
-4. **Verification:** Ensure CI security and Python checks pass before opening a Pull Request.
+4. **Verification:** Run the same checks CI runs before opening a Pull Request:
+
+   ```bash
+   ruff check src tests
+   python -m pytest -q tests/
+   python -m mkdocs build --strict
+   ```
+
+   Do not hardcode test counts in documentation, and keep English/Arabic
+   page pairs structurally in sync.
 
 ## Choose a contribution path
 
