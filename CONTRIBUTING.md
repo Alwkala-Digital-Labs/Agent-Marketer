@@ -5,7 +5,7 @@ Thank you for contributing to `Agent-Marketer`.
 ## Quick Local Setup
 
 ```bash
-git clone https://github.com/alwkala/Agent-Marketer.git
+git clone https://github.com/Alwkala-Digital-Labs/Agent-Marketer.git
 cd Agent-Marketer
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate | Windows: .venv\Scripts\activate

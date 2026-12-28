@@ -11,7 +11,7 @@
 ## خطوات التثبيت
 
 ```bash
-git clone https://github.com/alwkala/Agent-Marketer.git
+git clone https://github.com/Alwkala-Digital-Labs/Agent-Marketer.git
 cd Agent-Marketer
 python -m venv .venv
 ```

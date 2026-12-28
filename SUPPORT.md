@@ -3,12 +3,12 @@
 Need help with **Agent-Marketer**? Choose the right channel below:
 
 ## Community Support & Discussions (Recommended)
-- **Announcements & Releases:** [GitHub Discussions — Announcements](https://github.com/alwkala/Agent-Marketer/discussions/categories/announcements)
-- **Questions, Setup & Workflows:** [GitHub Discussions](https://github.com/alwkala/Agent-Marketer/discussions)
-- **Full Bilingual Documentation:** [Agent-Marketer Documentation Portal](https://alwkala.github.io/Agent-Marketer/) (`docs/index.md` / `docs/index.ar.md`)
+- **Announcements & Releases:** [GitHub Discussions — Announcements](https://github.com/Alwkala-Digital-Labs/Agent-Marketer/discussions/categories/announcements)
+- **Questions, Setup & Workflows:** [GitHub Discussions](https://github.com/Alwkala-Digital-Labs/Agent-Marketer/discussions)
+- **Full Bilingual Documentation:** [Agent-Marketer Documentation Portal](https://alwkala-digital-labs.github.io/Agent-Marketer/) (`docs/index.md` / `docs/index.ar.md`)
 
 ## Bug Reports & Feature Requests
-- Report verified bugs or propose features using our [GitHub Issue Forms](https://github.com/alwkala/Agent-Marketer/issues/new/choose).
+- Report verified bugs or propose features using our [GitHub Issue Forms](https://github.com/Alwkala-Digital-Labs/Agent-Marketer/issues/new/choose).
 - Never paste API tokens, `.env` values, client emails, or real Ad Account IDs in public issues or discussions.
 
 ## Security Issues

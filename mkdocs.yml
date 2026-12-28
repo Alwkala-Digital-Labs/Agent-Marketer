@@ -1,8 +1,8 @@
 site_name: Agent-Marketer Documentation
-site_url: https://alwkala.github.io/Agent-Marketer/
+site_url: https://alwkala-digital-labs.github.io/Agent-Marketer/
 site_description: Autonomous Marketing Intelligence & Growth Operations Platform by Alwkala Digital Agency
-repo_name: alwkala/Agent-Marketer
-repo_url: https://github.com/alwkala/Agent-Marketer
+repo_name: Alwkala-Digital-Labs/Agent-Marketer
+repo_url: https://github.com/Alwkala-Digital-Labs/Agent-Marketer
 edit_uri: edit/main/docs/
 
 theme:
@@ -216,7 +216,7 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/alwkala/Agent-Marketer
+      link: https://github.com/Alwkala-Digital-Labs/Agent-Marketer
     - icon: fontawesome/solid/globe
       link: https://alwkala.com
     - icon: fontawesome/solid/graduation-cap

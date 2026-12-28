@@ -6,7 +6,7 @@
 
 | Model / Entity | Category | Role & License Path |
 | :--- | :--- | :--- |
-| **Agent-Marketer (Open Core)** | **Technical Product** | Self-hosted software platform under `AGPL-3.0` ([`LICENSE`](https://github.com/alwkala/Agent-Marketer/blob/main/LICENSE)) |
+| **Agent-Marketer (Open Core)** | **Technical Product** | Self-hosted software platform under `AGPL-3.0` ([`LICENSE`](https://github.com/Alwkala-Digital-Labs/Agent-Marketer/blob/main/LICENSE)) |
 | **Alwkala Digital Agency** | **Developer, Operator & Service Provider** | Maintains `Agent-Marketer`, operates it internally as a growth engine, and delivers managed agency services |
 | **Commercial Licensing** | **Commercial Usage Rights** | Grants companies and agencies a commercial license to deploy and operate the platform (`COMMERCIAL_LICENSE.md`) |
 | **Community & Education** | **Educational & Training Scope** | Open `AGPL-3.0` community edition/scope for training and learning with **[digital360.work](https://digital360.work)** (*Educational Track*) and **[ePlusWeb.com](https://eplusweb.com)** (*Technical Partner*) |

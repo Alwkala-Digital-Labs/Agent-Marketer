@@ -7,7 +7,7 @@
 Manual market research relies on fragmented browser tabs, copy-pasted pricing notes, and unverified assumptions that become outdated before campaign launch.
 
 ## Agent-Marketer Solution
-The [`market-research`](https://github.com/alwkala/Agent-Marketer/blob/main/.agents/skills/market-research/SKILL.md) skill combines `crawl4ai` (`crwl` / `AsyncWebCrawler`), `scrapegraphai` (`SmartScraperGraph` targeting local `llama-cpp` on port `8080`), `tools/scout/run_scout.py`, and `tools/seo_landing_audit.py` to produce evidence-backed market teardowns.
+The [`market-research`](https://github.com/Alwkala-Digital-Labs/Agent-Marketer/blob/main/.agents/skills/market-research/SKILL.md) skill combines `crawl4ai` (`crwl` / `AsyncWebCrawler`), `scrapegraphai` (`SmartScraperGraph` targeting local `llama-cpp` on port `8080`), `tools/scout/run_scout.py`, and `tools/seo_landing_audit.py` to produce evidence-backed market teardowns.
 
 ## End-to-End Scenario 1: Market Research -> ICP -> Competitor Analysis -> Acquisition Strategy
 

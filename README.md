@@ -14,7 +14,7 @@
 [![Video Studio](https://img.shields.io/badge/Studio-Remotion%20%7C%20FFmpeg%20%7C%20Veo-0F766E?style=for-the-badge)](docs/content-and-cro/video-studio.md)
 [![RTL & LTR](https://img.shields.io/badge/BiDi-English%20%26%20Arabic%20RTL-4F46E5?style=for-the-badge)](README.ar.md)
 
-[ English ](README.md) • [ العربية ](README.ar.md) • [ Documentation Portal ](https://alwkala.github.io/Agent-Marketer/) • [ Discussions ](https://github.com/alwkala/Agent-Marketer/discussions) • [ Support ](SUPPORT.md)
+[ English ](README.md) • [ العربية ](README.ar.md) • [ Documentation Portal ](https://alwkala-digital-labs.github.io/Agent-Marketer/) • [ Discussions ](https://github.com/Alwkala-Digital-Labs/Agent-Marketer/discussions) • [ Support ](SUPPORT.md)
 
 </div>
 
@@ -160,7 +160,7 @@ Agent-Marketer/
 
 ### 1. Environment Preparation
 ```powershell
-git clone https://github.com/alwkala/Agent-Marketer.git
+git clone https://github.com/Alwkala-Digital-Labs/Agent-Marketer.git
 cd Agent-Marketer
 python -m venv .venv
 .venv\Scripts\Activate.ps1
