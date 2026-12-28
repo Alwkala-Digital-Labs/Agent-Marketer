@@ -2,7 +2,7 @@
 
 > **Arabic Translation:** [ROADMAP.ar.md](ROADMAP.ar.md)
 > **Project document:** [PROJECT.md](PROJECT.md)
-> **Current release:** `v0.18.1`
+> **Current release:** `v0.19.0`
 
 Agent-Marketer is becoming an **agentic marketing studio**: describe the
 outcome you want in plain language, and a governed pipeline produces
@@ -24,6 +24,9 @@ gets rewritten; each phase adds one tested layer.
   its mechanisms are generalized to other domains.
 - **Gates, not dates.** A version ships when its exit criteria are
   verified, not when a calendar says so.
+- **No version skipping.** Releases advance one step at a time
+  (`0.18.1` → `0.19.0` → `0.20.0` → …); every phase ships under
+  its own version before the next phase begins.
 - **Honest capability labels.** Implemented, external integration,
   manual workflow, and planned are never blurred.
 - **Human approval is enforced.** External writes pause for recorded
@@ -46,34 +49,34 @@ gets rewritten; each phase adds one tested layer.
 - Verified onboarding: light/full/developer install paths and a
   first-success walkthrough that needs no API keys (`v0.18.1`).
 
-## Phase 1 — Contracts & Declarative Pipelines (`v0.19.x`)
+## Phase 1 — Contracts & Declarative Pipelines (`v0.19.0`) — shipped
 
 Goal: every capability and every workflow described by a versioned
 contract that tools and hosts can read.
 
-- [ ] **Capability manifest:** versioned schema per runtime operation
+- [x] **Capability manifest:** versioned schema per runtime operation
       — effects, permissions, provider needs, limits, host
       compatibility. Callable actions are explicit and verifiable;
       stale inferred routes are removed.
-- [ ] **Schemas package** (`src/agent_marketer/schemas/`): pipeline,
+- [x] **Schemas package** (`src/agent_marketer/schemas/`): pipeline,
       run, checkpoint, artifact, and tool contracts, with JSON Schema
       export for external consumers.
-- [ ] **Declarative pipelines** (`pipeline_defs/*.yaml`), starting
+- [x] **Declarative pipelines** (`pipeline_defs/*.yaml`), starting
       with the local, no-key workflows (SEO preflight, B2B
       prospecting, executive dossier). Each stage handler is bound by
       test to a real runtime method; a manifest that names a
       non-existent handler fails CI.
-- [ ] **Pipeline tiers:** every pipeline is labeled `local_free`,
+- [x] **Pipeline tiers:** every pipeline is labeled `local_free`,
       `optional_api`, or `external_provider`, so users know before
       starting what a run needs and what it may cost.
-- [ ] **Multi-host guidance:** light entry files for the major agent
+- [x] **Multi-host guidance:** light entry files for the major agent
       hosts, all pointing to one source of truth (`AGENTS.md`) so
       instructions cannot drift between hosts.
-- [ ] **Prompt gallery:** copy-ready prompts, each tied to a tested
+- [x] **Prompt gallery:** copy-ready prompts, each tied to a tested
       pipeline or explicitly labeled as planned, with its tier badge.
 
-Exit gate: contracts validate in CI, handlers are bound to real
-methods, and each supported host loads the same guidance.
+Exit gate — met: contracts validate in CI, handlers are bound to
+real methods, and each supported host loads the same guidance.
 
 ## Phase 2 — Durable Runs, Approvals & Budget (`v0.20.x`)
 
@@ -149,9 +152,12 @@ the Python package so CLI and light-install users are unaffected.
 Exit gate: install, launch, run a no-key pipeline, close — no orphan
 processes, no manual Python setup.
 
-## `v1.0.0` — Stable Agentic Marketing Studio
+## Beyond Phase 4 — the `0.2x` series continues
 
-`v1.0.0` is declared by criteria, not by phase:
+There is no jump to a `1.0` release. Versions keep advancing one
+step at a time — `v0.23.x`, `v0.24.x`, `v0.25.x`, and so on — each
+shipping its own verified scope. The stable-studio criteria below
+are met inside this series, whenever the evidence supports them:
 
 - [ ] Stable public runtime APIs with a compatibility and migration
       policy.

@@ -8,6 +8,10 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ## [Unreleased]
 
+---
+
+## [0.19.0] - 2026-12-28
+
 ### Added — Phase 1: Contracts & Declarative Pipelines
 
 - **Schemas package** (`src/agent_marketer/schemas/`): capability

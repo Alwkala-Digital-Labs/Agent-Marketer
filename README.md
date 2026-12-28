@@ -2,12 +2,12 @@
 
 <img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — Operating Framework for Marketing Agents" width="100%"/>
 
-# Agent-Marketer `v0.18.1`
+# Agent-Marketer `v0.19.0`
 ### Open-Source Operating Framework for Marketing Agents
 
 **Reusable marketing skills, local runtime tools, provider workflows, and operational safeguards for coding agents.**
 
-[![Version](https://img.shields.io/badge/Version-v0.18.1-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.19.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Meta%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
@@ -110,7 +110,7 @@ Agent-Marketer/
 ├── CONTRIBUTING.md                    # Open-source contribution guidelines
 ├── GEMINI.md                          # Workspace rules: QAHERA-PRINT-001 & secret safety
 ├── agent.md                           # Master routing matrix & governance rules
-├── VERSION                            # Authoritative SemVer version (0.18.1)
+├── VERSION                            # Authoritative SemVer version (0.19.0)
 ├── CHANGELOG.md                       # Semantic release history
 ├── ROADMAP.md                         # Project milestones & release tracking
 ├── status.md                          # Operational status snapshot
@@ -311,6 +311,6 @@ agent-marketer audio synthesize --text "Welcome" --out data/vo.mp3
 
 **Engineered & Maintained by [Alwkala Digital Agency](https://alwkala.com) — `الوكالة للحلول الرقمية`**
 <br/>
-<sub>Agent-Marketer `v0.18.1` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
+<sub>Agent-Marketer `v0.19.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
 
 </div>
