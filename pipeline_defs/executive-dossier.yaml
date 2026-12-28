@@ -1,0 +1,20 @@
+id: executive-dossier
+version: "1.0.0"
+title_en: Executive Dossier
+title_ar: الملف التنفيذي
+tier: local_free
+mode: local_write
+skill: agency-ops
+stages:
+  - id: audit_summary
+    handler: audit_summary
+    inputs: []
+    outputs: [audit_summary_json]
+    checkpoint: true
+    approval_required: false
+  - id: render
+    handler: reports.render_qahera_html
+    inputs: [audit_summary_json]
+    outputs: [qahera_html]
+    checkpoint: true
+    approval_required: false

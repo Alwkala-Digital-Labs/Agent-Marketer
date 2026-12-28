@@ -1,0 +1,20 @@
+id: b2b-prospecting-local
+version: "1.0.0"
+title_en: B2B Prospecting (Local Pipeline)
+title_ar: اكتشاف عملاء B2B (خط محلي)
+tier: local_free
+mode: local_write
+skill: prospect-pipeline
+stages:
+  - id: query
+    handler: prospects.query
+    inputs: [filters]
+    outputs: [prospects]
+    checkpoint: true
+    approval_required: false
+  - id: export
+    handler: prospects.export_csv
+    inputs: [prospects]
+    outputs: [crm_csv_files]
+    checkpoint: true
+    approval_required: false

@@ -1,0 +1,20 @@
+id: seo-landing-preflight
+version: "1.0.0"
+title_en: SEO & Landing Page Preflight
+title_ar: فحص السيو وصفحة الهبوط قبل الإطلاق
+tier: local_free
+mode: read_only
+skill: tidyfactor-seo
+stages:
+  - id: audit
+    handler: seo.audit_url
+    inputs: [url]
+    outputs: [seo_audit_json]
+    checkpoint: true
+    approval_required: false
+  - id: report
+    handler: reports.render_qahera_html
+    inputs: [seo_audit_json]
+    outputs: [qahera_html]
+    checkpoint: true
+    approval_required: false
