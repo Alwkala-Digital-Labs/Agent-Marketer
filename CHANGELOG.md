@@ -8,6 +8,24 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ## [Unreleased]
 
+---
+
+## [0.18.1] - 2026-12-28
+
+### Fixed (found by clean-venv verification)
+
+- **Light install dashboard startup:** added `python-multipart` to the
+  `web` extra; FastAPI refused to boot without it, so the documented
+  first-success dashboard step failed on a clean install.
+- **Version drift:** `agent-marketer --version` reported `0.16.0`
+  against the `0.18.x` release; runtime and SEO-audit user-agent are
+  now in sync, with a regression test tying them to `VERSION`.
+- **CRM export count:** First Project docs said four CSV files; the
+  export produces five (HubSpot companies and contacts). Corrected
+  EN/AR.
+- **Docs guards:** tests now fail on hardcoded test counts in docs,
+  missing Arabic getting-started mirrors, and version drift.
+
 ### Documentation & Onboarding
 
 - **Light/full/developer install paths** based on package extras, with a
