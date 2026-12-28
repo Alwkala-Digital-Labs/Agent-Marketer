@@ -41,8 +41,8 @@ only reads the target page; it changes nothing.
 python tools/export_crm.py --input data/examples/sample_prospects.csv --format all
 ```
 
-**Expected:** four CSV files under `data/crm_exports/` — formatted for
-HubSpot, Zoho, Salesforce, and Google Contacts. The output directory is
+**Expected:** five CSV files under `data/crm_exports/` — HubSpot
+(companies and contacts), Zoho, Salesforce, and Google Contacts. The output directory is
 git-ignored, so sample exports never pollute the repository.
 
 ## Next steps

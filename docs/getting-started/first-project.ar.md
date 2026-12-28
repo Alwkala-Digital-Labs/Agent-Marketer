@@ -40,8 +40,8 @@ python tools/seo_landing_audit.py --url https://example.com
 python tools/export_crm.py --input data/examples/sample_prospects.csv --format all
 ```
 
-**المتوقع:** أربعة ملفات CSV داخل `data/crm_exports/` مهيأة لأنظمة
-HubSpot وZoho وSalesforce وجهات اتصال Google. مجلد المخرجات متجاهَل في
+**المتوقع:** خمسة ملفات CSV داخل `data/crm_exports/` — HubSpot
+(شركات وجهات اتصال) وZoho وSalesforce وجهات اتصال Google. مجلد المخرجات متجاهَل في
 Git، فلا تلوّث الصادرات التجريبية المستودع أبدًا.
 
 ## الخطوات التالية
