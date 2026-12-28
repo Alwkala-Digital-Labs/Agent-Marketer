@@ -22,7 +22,7 @@ from agent_marketer.modules.video_studio import VideoStudioService
 class MarketingRuntime:
     """Host-agnostic facade unifying skills, SEO audits, prospecting, reports, and safety."""
 
-    VERSION = "0.18.0"
+    VERSION = "0.18.1"
 
     def __init__(self, context: WorkspaceContext) -> None:
         self.context = context
