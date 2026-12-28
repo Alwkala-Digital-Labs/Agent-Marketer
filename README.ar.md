@@ -261,6 +261,21 @@ agent-marketer audio synthesize --text "مرحباً" --out data/vo.mp3
 
 ---
 
+## منظومة Alwkala Digital Labs
+
+ينتمي مشروع `Agent-Marketer` إلى منظومة **[Alwkala Digital Labs](https://github.com/Alwkala-Digital-Labs)**، الذراع البحثية وهندسة المنتجات والمصادر المفتوحة لـ **[شركة الوكالة للحلول الرقمية](https://alwkala.com/agency/home)** في القاهرة:
+
+| المشروع / النموذج | الدور | الرابط |
+|---|---|---|
+| **آخت-رع (`Akhet-Ra`)** | بيئة تشغيل ذكاء اصطناعي محلية بذاكرة `SQLite` دائمة وعزل للسياق | [العربية](https://alwkala.com/akhet-ra/?lang=ar) · [EN](https://alwkala.com/akhet-ra/) |
+| **alwkala/Akhet-Ra1** | نموذج لغوي محلي داعم للعربية بحجم `4.2B` (`GGUF`, `llama.cpp`) | [Hugging Face](https://huggingface.co/alwkala/Akhet-Ra1) |
+| **alwkala/Aton** | نموذج حافة ثنائي اللغة بحجم `2B` (`Qwen3.5-2B` + رؤية `CLIP` اختيارية) | [Hugging Face](https://huggingface.co/alwkala/Aton) |
+| **Qahera UI Kit** | لغة تصميم قابلة للتنفيذ وسجل مكونات موحد للوكلاء والمطورين | [الموقع](https://alwkala.com/qahera/) · [المعرض](https://alwkala.com/qahera/showcase/) |
+| **ALWKALA Creative Studios** | جناح إنتاج إبداعي بالذكاء الاصطناعي ومختبر إعلانات وتوليد صور | [Studios](https://alwkala.com/studios/) |
+| **ClientX وSHAHEEN-OPS** | أنظمة إدارة وتشغيل الوكالات وتسليم المشاريع | [ClientX](https://alwkala.com/agency/products/clientx) · [المنتجات](https://alwkala.com/agency/products) |
+
+---
+
 ## المشاريع والمصادر المعتمدة
 
 يعتمد مشروع `Agent-Marketer` ويبني فوق المشروعات والأطر مفتوحة المصدر وموصلات MCP التالية:
