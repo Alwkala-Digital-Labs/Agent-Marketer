@@ -160,7 +160,29 @@ Agent-Marketer/
 
 ## التشغيل السريع والإعداد التقني
 
-### 1. تجهيز البيئة
+### 0. أول نجاح (تثبيت خفيف، بدون مفاتيح API)
+
+استنسخ المشروع وثبّت النواة وحزمة الويب فقط وافتح لوحة التحكم المحلية.
+لا حاجة لأي بيانات اعتماد لمنصات إعلانية في هذه الخطوة:
+
+```powershell
+git clone https://github.com/Alwkala-Digital-Labs/Agent-Marketer.git
+cd Agent-Marketer
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[web]"
+copy .env.example .env
+uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
+```
+
+افتح `http://127.0.0.1:8000/ui` ثم تابع
+[جولة مشروعك الأول](docs/getting-started/first-project.ar.md)
+(بيانات وهمية، نحو 10 دقائق). أضف حزم `crawl` و`browser` و`reports`
+و`mcp` — أو `pip install -e ".[all]"` — فقط عندما تحتاجها وحدة ما.
+راجع [صفحة التثبيت](docs/getting-started/installation.ar.md) لمسارات
+التثبيت الخفيف والكامل والمطوّر.
+
+### 1. تجهيز البيئة الكاملة (كل الأدوات)
 ```powershell
 git clone https://github.com/Alwkala-Digital-Labs/Agent-Marketer.git
 cd Agent-Marketer

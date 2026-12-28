@@ -8,6 +8,17 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ## [Unreleased]
 
+### Documentation & Onboarding
+
+- **Light/full/developer install paths** based on package extras, with a
+  first-success quickstart (local dashboard, no API keys) before any
+  provider OAuth setup, in the README and installation pages (EN/AR).
+- **First Project walkthrough** now states expected output per step;
+  overview, configuration, and troubleshooting refreshed to v0.18
+  reality, including install-time failures.
+- **Removed hardcoded test counts** from installation docs; homepage
+  gained install / first-project / capabilities entry points (EN/AR).
+
 ---
 
 ## [0.18.0] - 2026-12-28

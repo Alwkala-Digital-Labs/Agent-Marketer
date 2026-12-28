@@ -1,14 +1,43 @@
-# الإعدادات والتكوين
+# الإعدادات
 
 <span class="status-badge status-implemented">IMPLEMENTED</span>
 
-## متغيرات البيئة (`.env`)
+**يمكنك تجاوز هذه الصفحة حتى تطلب وحدة ما مفتاحًا.** جولة
+[مشروعك الأول](first-project.md) بالبيانات الوهمية لا تحتاج أي إعداد.
+انسخ `.env.example` إلى `.env` عندما تبدأ ربط المزوّدين، ولا ترفع
+`.env` إلى Git أبدًا.
 
-انسخ `.env.example` إلى `.env` ولا ترفع `.env` إلى Git أبداً:
-- `LLAMA_CPP_BASE_URL`: خادم الذكاء الاصطناعي المحلي (افتراضياً `http://localhost:8080`).
-- `GOOGLE_CLOUD_PROJECT` و`GOOGLE_ADS_MCP_TOOLS_CONFIG`: إعدادات خادم `google-ads-mcp`.
-- `PIPEBOARD_API_TOKEN`: اختياري لتجاوز OAuth عند الحاجة.
+## المطلوب
 
-## تخصيص القطاعات والأسواق (`config/vertical_preset.yaml`)
+لا شيء مطلوب للتقييم المحلي. كل المتغيرات التالية اختيارية وخاصة
+بوحدات بعينها.
 
-يمكنك تعديل الدول والفئات المستهدفة داخل `config/vertical_preset.yaml` لتناسب أي نموذج أعمال دون تعديل كود بايثون.
+## اختياري، حسب الوحدة
+
+| المتغير | الغرض | الافتراضي / مثال |
+| :--- | :--- | :--- |
+| `AGENT_MARKETER_UI_TOKEN` | حماية لوحة التحكم عند إتاحة `/ui` خارج الجهاز المحلي | غير مضبوط |
+| `AI_PROVIDER_ORDER` | أولوية تبديل مزوّدي الذكاء في المحرك الأساسي | افتراضي المزوّد |
+| `LLAMA_CPP_BASE_URL` | نقطة استدلال النموذج المحلي | `http://localhost:8080` |
+| `GEMINI_API_KEY` | مزوّد ذكاء سحابي اختياري | `""` |
+| `OPENAI_API_KEY` | مزوّد ذكاء سحابي اختياري | `""` |
+| `SERPER_API_KEY` / `TAVILY_API_KEY` | واجهات بحث اختيارية | `""` |
+| `GOOGLE_CLOUD_PROJECT` | معرّف مشروع GCP لأداة `google-ads-mcp` | `""` |
+| `GOOGLE_ADS_LOGIN_CUSTOMER_ID` | معرّف MCC اختياري من 10 أرقام | `""` |
+| `GOOGLE_ADS_MCP_TOOLS_CONFIG` | ملف YAML لتفعيل/تعطيل مساحات الأدوات | `./tools/google_ads/tools_config.yaml` |
+| `PIPEBOARD_API_TOKEN` | بديل CLI اختياري لخدمة Pipeboard | معلّق افتراضيًا |
+
+## الإعداد القطاعي (`config/vertical_preset.yaml`)
+
+خصّص الأسواق المستهدفة (`SA`، `AE`، `KW`، `OM`، `LY`، `QA`، `EG` أو
+مناطقك الخاصة) وقطاعات الصناعة في `config/vertical_preset.yaml`. تقرأ
+لوحة التحكم هذا الملف عند التشغيل.
+
+## قواعد الأمان
+
+- احتفظ بروابط MCP الحاملة لرموز وصول داخل إعدادات محلية غير متتبَّعة
+  فقط (مثل `~/.gemini/config/mcp_config.json` أو `.env`).
+- شغّل `git check-ignore <path>` قبل حفظ ملفات عملاء في أي مكان داخل
+  مساحة العمل.
+- بيانات اعتماد المنصات الإعلانية مكانها TokenVault المشفّر، لا ملفات
+  نصية. راجع قسم الأمان في بوابة التوثيق.
