@@ -110,6 +110,9 @@ jobs:
       - name: Lint Python runtime and tests
         run: ruff check src tests
 
+      - name: Install ffmpeg for audio studio tests
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+
       - name: Run pytest suite
         run: python -m pytest -q tests/
 
