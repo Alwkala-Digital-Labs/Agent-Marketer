@@ -111,7 +111,7 @@ jobs:
         run: ruff check src tests
 
       - name: Run pytest suite
-        run: pytest -q tests/
+        run: python -m pytest -q tests/
 
       - name: Verify strict documentation build
         run: python -m mkdocs build --strict
